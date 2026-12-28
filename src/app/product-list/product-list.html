@@ -5,10 +5,12 @@
 }
 
 <main class="grid">
-  <article class="card">
-    <img [src]="product.image" [alt]="product.name" />
-    <h2>{{ product.name }}</h2>
-    <p class="price">{{ product.price }}</p>
-    <button type="button" (click)="addToCart()">Add to cart</button>
-  </article>
+  @for (product of products; track product.id) {
+    <article class="card">
+      <img [src]="product.image" [alt]="product.name" />
+      <h2>{{ product.name }}</h2>
+      <p class="price">{{ product.price }}</p>
+      <button type="button" (click)="addToCart()">Add to cart</button>
+    </article>
+  }
 </main>

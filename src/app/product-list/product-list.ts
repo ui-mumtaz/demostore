@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { Product } from '../product';
+import { PRODUCTS } from '../products';
 
 @Component({
   imports: [],
@@ -10,13 +10,7 @@ import { Product } from '../product';
 export class ProductList {
   protected readonly cartCount = signal(0);
 
-  protected readonly product: Product = {
-    id: 1,
-    name: 'Canvas Backpack',
-    price: 49,
-    image: 'images/backpack.svg',
-    stock: 8,
-  };
+  protected readonly products = PRODUCTS;
 
   protected addToCart(): void {
     this.cartCount.update((count) => count + 1);
