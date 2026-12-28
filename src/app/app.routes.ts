@@ -36,6 +36,11 @@ export const routes: Routes = [
     title: 'Reactive Forms | DemoStore',
   },
   {
+    path: 'examples/checks',
+    loadComponent: () => import('./examples/checks').then((file) => file.Checks),
+    title: 'Checks | DemoStore',
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found/not-found').then((file) => file.NotFound),
     title: 'Page not found | DemoStore',
