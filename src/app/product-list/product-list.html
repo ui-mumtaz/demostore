@@ -1,4 +1,8 @@
-<p class="cart-line">Cart: {{ cartCount() }}</p>
+@if (cartCount() > 0) {
+  <p class="cart-line">Items in your cart: {{ cartCount() }}</p>
+} @else {
+  <p class="cart-line">Your cart is empty.</p>
+}
 
 <main class="grid">
   <article class="card">
