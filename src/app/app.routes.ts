@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { loginGuard } from './login-guard';
 import { ProductList } from './product-list/product-list';
 
 export const routes: Routes = [
@@ -12,5 +13,16 @@ export const routes: Routes = [
     path: 'cart',
     loadComponent: () => import('./cart-page/cart-page').then((file) => file.CartPage),
     title: 'Cart | DemoStore',
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./login-page/login-page').then((file) => file.LoginPage),
+    title: 'Log in | DemoStore',
+  },
+  {
+    path: 'orders',
+    canActivate: [loginGuard],
+    loadComponent: () => import('./orders-page/orders-page').then((file) => file.OrdersPage),
+    title: 'Orders | DemoStore',
   },
 ];
