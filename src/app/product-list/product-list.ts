@@ -5,7 +5,7 @@ import {
   distinctUntilChanged,
   filter,
   map,
-  mergeMap,
+  switchMap,
   startWith,
   Subject,
 } from 'rxjs';
@@ -39,7 +39,7 @@ export class ProductList {
         debounceTime(300),
         startWith(''),
         distinctUntilChanged(),
-        mergeMap((term) => this.catalog.search(term)),
+        switchMap((term) => this.catalog.search(term)),
         takeUntilDestroyed(),
       )
       .subscribe((products) => this.products.set(products));
