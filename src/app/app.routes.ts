@@ -46,6 +46,11 @@ export const routes: Routes = [
     title: 'Live stock | DemoStore',
   },
   {
+    path: 'examples/update-bugs',
+    loadComponent: () => import('./examples/update-bugs').then((file) => file.UpdateBugs),
+    title: 'Update bugs | DemoStore',
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found/not-found').then((file) => file.NotFound),
     title: 'Page not found | DemoStore',
