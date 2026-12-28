@@ -29,10 +29,10 @@ function createCard(product) {
   return card;
 }
 
-async function showProduct() {
+async function showProducts() {
   const response = await fetch('products.json');
   const products = await response.json();
-  grid.append(createCard(products[0]));
+  grid.append(...products.map(createCard));
 }
 
-showProduct();
+showProducts();
