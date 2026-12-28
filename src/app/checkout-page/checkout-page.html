@@ -40,6 +40,26 @@
     </label>
     <app-field-errors id="postcode-errors" [field]="checkout.postcode" />
 
+    <fieldset>
+      <legend>Phone numbers</legend>
+      @for (phone of checkout.phones; track phone; let i = $index) {
+        <div class="phone-row">
+          <input
+            type="tel"
+            [formField]="phone.number"
+            [attr.aria-label]="'Phone number ' + (i + 1)"
+            [attr.aria-invalid]="phone.number().touched() && phone.number().invalid()"
+          />
+          @if (checkout.phones.length > 1) {
+            <button type="button" (click)="removePhone(i)">Remove</button>
+          }
+        </div>
+        <app-field-errors [field]="phone.number" />
+      }
+      <app-field-errors [field]="checkout.phones" />
+      <button type="button" (click)="addPhone()">Add another number</button>
+    </fieldset>
+
     <button type="submit" class="main-button">Place order</button>
   </form>
 </section>
