@@ -7,6 +7,42 @@
   "tags": ["scope:store"],
   "targets": {
     "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "cacheExternalArtifacts": true,
+        "tsConfig": "apps/store/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "store:esbuild:production"
+        },
+        "development": {
+          "target": "store:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "store:serve-original:development",
+        "tsConfig": "apps/store/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "buildTarget": "store:build:development",
+        "tsConfig": "apps/store/tsconfig.spec.json"
+      }
+    },
+    "esbuild": {
       "executor": "@angular/build:application",
       "defaultConfiguration": "production",
       "outputs": ["{options.outputPath}"],
@@ -20,7 +56,8 @@
             "input": "apps/store/public"
           }
         ],
-        "styles": ["libs/shared/ui/src/styles.css", "apps/store/src/styles.css"]
+        "styles": ["libs/shared/ui/src/styles.css", "apps/store/src/styles.css"],
+        "polyfills": ["es-module-shims"]
       },
       "configurations": {
         "production": {
@@ -45,7 +82,7 @@
         }
       }
     },
-    "serve": {
+    "serve-original": {
       "executor": "@angular/build:dev-server",
       "continuous": true,
       "defaultConfiguration": "development",
@@ -55,18 +92,11 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "store:build:production"
+          "buildTarget": "store:esbuild:production"
         },
         "development": {
-          "buildTarget": "store:build:development"
+          "buildTarget": "store:esbuild:development"
         }
-      }
-    },
-    "test": {
-      "executor": "@angular/build:unit-test",
-      "options": {
-        "buildTarget": "store:build:development",
-        "tsConfig": "apps/store/tsconfig.spec.json"
       }
     }
   }

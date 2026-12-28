@@ -1,3 +1,4 @@
+import { loadRemoteModule } from '@angular-architects/native-federation';
 import { Routes } from '@angular/router';
 import { loginGuard } from './login-guard';
 import { ProductList } from './product-list/product-list';
@@ -54,6 +55,10 @@ export const routes: Routes = [
     path: 'examples/classic-orders',
     loadChildren: () =>
       import('./examples/classic-orders/routes').then((file) => file.classicOrdersRoutes),
+  },
+  {
+    path: 'admin',
+    loadChildren: () => loadRemoteModule('admin', './routes').then((file) => file.routes),
   },
   {
     path: '**',

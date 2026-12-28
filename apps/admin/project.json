@@ -7,6 +7,42 @@
   "tags": ["scope:admin"],
   "targets": {
     "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "defaultConfiguration": "production",
+      "options": {
+        "cacheExternalArtifacts": true,
+        "tsConfig": "apps/admin/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "admin:esbuild:production"
+        },
+        "development": {
+          "target": "admin:esbuild:development",
+          "dev": true
+        }
+      }
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "admin:serve-original:development",
+        "tsConfig": "apps/admin/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "buildTarget": "admin:build:development",
+        "tsConfig": "apps/admin/tsconfig.spec.json"
+      }
+    },
+    "esbuild": {
       "executor": "@angular/build:application",
       "defaultConfiguration": "production",
       "outputs": ["{options.outputPath}"],
@@ -20,7 +56,8 @@
             "input": "apps/admin/public"
           }
         ],
-        "styles": ["libs/shared/ui/src/styles.css", "apps/admin/src/styles.css"]
+        "styles": ["libs/shared/ui/src/styles.css", "apps/admin/src/styles.css"],
+        "polyfills": ["es-module-shims"]
       },
       "configurations": {
         "production": {
@@ -45,7 +82,7 @@
         }
       }
     },
-    "serve": {
+    "serve-original": {
       "executor": "@angular/build:dev-server",
       "continuous": true,
       "defaultConfiguration": "development",
@@ -55,18 +92,11 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "admin:build:production"
+          "buildTarget": "admin:esbuild:production"
         },
         "development": {
-          "buildTarget": "admin:build:development"
+          "buildTarget": "admin:esbuild:development"
         }
-      }
-    },
-    "test": {
-      "executor": "@angular/build:unit-test",
-      "options": {
-        "buildTarget": "admin:build:development",
-        "tsConfig": "apps/admin/tsconfig.spec.json"
       }
     }
   }
