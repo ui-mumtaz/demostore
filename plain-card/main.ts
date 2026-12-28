@@ -47,9 +47,13 @@ function showCart(): void {
   cartTotal.textContent = String(getTotal(cart));
 }
 
+async function loadJson<T>(url: string): Promise<T> {
+  const response = await fetch(url);
+  return response.json();
+}
+
 async function showProducts(): Promise<void> {
-  const response = await fetch('products.json');
-  const products: Product[] = await response.json();
+  const products = await loadJson<Product[]>('products.json');
   grid.append(...products.map(createCard));
 }
 
