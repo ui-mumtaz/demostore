@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Button } from '@demostore/ui';
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -7,7 +8,7 @@ import { Catalog } from '@demostore/data';
 import { ProductCard } from '../product-card/product-card';
 
 @Component({
-  imports: [Button, ProductCard],
+  imports: [NgOptimizedImage, Button, ProductCard],
   selector: 'app-product-list',
   styleUrl: './product-list.css',
   templateUrl: './product-list.html',
