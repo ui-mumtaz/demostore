@@ -67,7 +67,9 @@
         <button type="button" (click)="addPhone()">Add another number</button>
       </fieldset>
 
-      <div role="alert"><app-field-errors [field]="checkout" /></div>
+      @if (sendFailed()) {
+        <p class="field-error" role="alert">We could not send your order. Please try again.</p>
+      }
       <button type="submit" class="main-button">
         {{ checkout().submitting() ? 'Sending your order...' : 'Place order' }}
       </button>
