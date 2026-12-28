@@ -4,7 +4,7 @@
     @let item = product.value();
     <h2>{{ item.name }}</h2>
     <img [src]="item.image" [alt]="item.name" width="320" height="200" />
-    <p class="price">{{ item.price | currency }}</p>
+    <p class="price"><app-price [amount]="item.price" /></p>
     <p><app-quantity-stepper [name]="item.name" [min]="1" [(quantity)]="quantity" /></p>
     <button type="button" class="main-button" (click)="cart.add(item, quantity())">
       Add to cart

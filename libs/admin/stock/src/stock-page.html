@@ -6,7 +6,7 @@
     <ul class="lines">
       @for (product of products.value(); track product.id) {
         <li>
-          {{ product.name }}, {{ product.price | currency }}
+          {{ product.name }}, <app-price [amount]="product.price" />
           <label>
             Stock
             <input #stock type="number" min="0" [value]="product.stock" />

@@ -1,10 +1,10 @@
-import { CurrencyPipe } from '@angular/common';
+import { Price } from '@demostore/ui';
 import { Component, inject, signal } from '@angular/core';
 import { Catalog } from '@demostore/data';
 import { Product } from '@demostore/models';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [Price],
   selector: 'admin-stock-page',
   templateUrl: './stock-page.html',
 })

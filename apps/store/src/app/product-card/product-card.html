@@ -3,7 +3,7 @@
   <h2>
     <a [routerLink]="['/products', product().id]">{{ product().name }}</a>
   </h2>
-  <p class="price">{{ product().price | currency }}</p>
+  <p class="price"><app-price [amount]="product().price" /></p>
   @if (product().stock === 0) {
     <p class="out-of-stock">Out of stock</p>
   }

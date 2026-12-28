@@ -1,10 +1,10 @@
-import { CurrencyPipe } from '@angular/common';
+import { Price } from '@demostore/ui';
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Product } from '@demostore/models';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink],
+  imports: [Price, RouterLink],
   selector: 'app-product-card',
   styleUrl: './product-card.css',
   templateUrl: './product-card.html',
