@@ -29,9 +29,8 @@ function createCard(product: Product): HTMLElement {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Add to cart';
-  button.dataset.price = String(product.price);
   button.addEventListener('click', () => {
-    cart.push(button.dataset.price);
+    cart.push(product.price);
     showCart();
   });
 
@@ -40,7 +39,7 @@ function createCard(product: Product): HTMLElement {
 }
 
 function getTotal(prices: number[]): number {
-  return prices.reduce((total, price) => total + price);
+  return prices.reduce((total, price) => total + price, 0);
 }
 
 function showCart(): void {
