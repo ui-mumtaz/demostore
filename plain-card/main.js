@@ -17,8 +17,8 @@ function createCard(product) {
   price.className = 'price';
   price.textContent = `$${product.price.toFixed(2)}`;
 
-  const button = document.createElement('button');
-  button.type = 'button';
+  const button = document.createElement('div');
+  button.className = 'button';
   button.textContent = 'Add to cart';
   button.addEventListener('click', () => {
     count = count + 1;
