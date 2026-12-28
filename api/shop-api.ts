@@ -1,5 +1,5 @@
-import type { Order, OrderRequest } from '../src/app/order';
-import type { Product } from '../src/app/product';
+import type { Order, OrderRequest } from '../apps/store/src/app/order';
+import type { Product } from '../apps/store/src/app/product';
 
 export interface ApiRequest {
   method: string;
