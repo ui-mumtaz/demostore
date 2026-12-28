@@ -19,8 +19,5 @@ export const Disabled: Story = {
   render: () => ({ template: '<button appButton disabled>Add to cart</button>' }),
 };
 export const OnlyAnIcon: Story = {
-  render: () => ({
-    template:
-      '<button appButton aria-label="Remove Ceramic Mug"><span aria-hidden="true">✕</span></button>',
-  }),
+  render: () => ({ template: '<button appButton><span aria-hidden="true">✕</span></button>' }),
 };
