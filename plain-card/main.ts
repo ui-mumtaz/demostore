@@ -1,9 +1,17 @@
-const grid = document.querySelector('#products');
-const cartCount = document.querySelector('#cart-count');
-const cartTotal = document.querySelector('#cart-total');
-const cart = [];
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  stock: number;
+}
 
-function createCard(product) {
+const grid = document.querySelector<HTMLElement>('#products')!;
+const cartCount = document.querySelector<HTMLElement>('#cart-count')!;
+const cartTotal = document.querySelector<HTMLElement>('#cart-total')!;
+const cart: number[] = [];
+
+function createCard(product: Product): HTMLElement {
   const card = document.createElement('article');
   card.className = 'card';
 
@@ -21,7 +29,7 @@ function createCard(product) {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Add to cart';
-  button.dataset.price = product.price;
+  button.dataset.price = String(product.price);
   button.addEventListener('click', () => {
     cart.push(button.dataset.price);
     showCart();
@@ -31,18 +39,18 @@ function createCard(product) {
   return card;
 }
 
-function getTotal(prices) {
+function getTotal(prices: number[]): number {
   return prices.reduce((total, price) => total + price);
 }
 
-function showCart() {
-  cartCount.textContent = cart.length;
-  cartTotal.textContent = getTotal(cart);
+function showCart(): void {
+  cartCount.textContent = String(cart.length);
+  cartTotal.textContent = String(getTotal(cart));
 }
 
-async function showProducts() {
+async function showProducts(): Promise<void> {
   const response = await fetch('products.json');
-  const products = await response.json();
+  const products: Product[] = await response.json();
   grid.append(...products.map(createCard));
 }
 
