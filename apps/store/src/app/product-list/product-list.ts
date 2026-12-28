@@ -1,3 +1,4 @@
+import { Button } from '@demostore/ui';
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, filter, map, Subject } from 'rxjs';
@@ -6,7 +7,7 @@ import { Catalog } from '@demostore/data';
 import { ProductCard } from '../product-card/product-card';
 
 @Component({
-  imports: [ProductCard],
+  imports: [Button, ProductCard],
   selector: 'app-product-list',
   styleUrl: './product-list.css',
   templateUrl: './product-list.html',

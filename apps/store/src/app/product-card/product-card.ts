@@ -1,10 +1,10 @@
-import { Price } from '@demostore/ui';
+import { Button, Card, Price } from '@demostore/ui';
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Product } from '@demostore/models';
 
 @Component({
-  imports: [Price, RouterLink],
+  imports: [Button, Card, Price, RouterLink],
   selector: 'app-product-card',
   styleUrl: './product-card.css',
   templateUrl: './product-card.html',

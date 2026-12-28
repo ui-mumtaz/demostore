@@ -3,6 +3,8 @@
   <p>
     @for (filter of filters; track filter) {
       <button
+        appButton
+        variant="secondary"
         type="button"
         [attr.aria-pressed]="store.filter() === filter"
         (click)="store.showOnly(filter)"

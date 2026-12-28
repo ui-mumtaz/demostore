@@ -1,7 +1,9 @@
+import { Button } from '@demostore/ui';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { StockFeed } from '../stock-feed';
 
 @Component({
+  imports: [Button],
   selector: 'app-live-stock',
   template: `
     <section class="page">
@@ -13,7 +15,7 @@ import { StockFeed } from '../stock-feed';
           <li>No changes yet.</li>
         }
       </ul>
-      <button type="button" class="main-button" (click)="logChanges()">Write to console</button>
+      <button appButton type="button" (click)="logChanges()">Write to console</button>
     </section>
   `,
 })

@@ -1,10 +1,11 @@
+import { Button } from '@demostore/ui';
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Auth } from '../auth';
 import { OrdersStore } from '@demostore/data';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [Button, CurrencyPipe],
   selector: 'app-orders-page',
   templateUrl: './orders-page.html',
 })

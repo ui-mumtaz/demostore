@@ -6,7 +6,7 @@
 @if (products.error()) {
   <div class="state" role="alert">
     <p>We cannot show the products right now.</p>
-    <button type="button" class="main-button" (click)="products.reload()">Try again</button>
+    <button appButton type="button" (click)="products.reload()">Try again</button>
   </div>
 } @else if (products.isLoading()) {
   <p class="state" role="status">Loading products...</p>
@@ -17,7 +17,7 @@
     } @empty {
       <div>
         <p role="status">No products found.</p>
-        <button type="button" class="main-button" (click)="clearSearch(box)">Clear search</button>
+        <button appButton type="button" (click)="clearSearch(box)">Clear search</button>
       </div>
     }
   </div>

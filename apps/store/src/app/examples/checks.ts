@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Button } from '@demostore/ui';
 
 // The template calls countCheck(), so we see every check of this component.
 @Component({
@@ -36,13 +37,13 @@ export class OnPushBox {
 }
 
 @Component({
-  imports: [EagerBox, OnPushBox],
+  imports: [Button, EagerBox, OnPushBox],
   selector: 'app-checks',
   template: `
     <section class="page">
       <h2>Who gets checked?</h2>
       <p>Clicks in the parent: {{ clicks() }}</p>
-      <button type="button" class="main-button" (click)="click()">Click in the parent</button>
+      <button appButton type="button" (click)="click()">Click in the parent</button>
       <app-eager-box />
       <app-on-push-box />
     </section>

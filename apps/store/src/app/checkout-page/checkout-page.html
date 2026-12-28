@@ -58,19 +58,23 @@
               [attr.aria-invalid]="phone.number().touched() && phone.number().invalid()"
             />
             @if (checkout.phones.length > 1) {
-              <button type="button" (click)="removePhone(i)">Remove</button>
+              <button appButton variant="secondary" type="button" (click)="removePhone(i)">
+                Remove
+              </button>
             }
           </div>
           <app-field-errors [field]="phone.number" />
         }
         <app-field-errors [field]="checkout.phones" />
-        <button type="button" (click)="addPhone()">Add another number</button>
+        <button appButton variant="secondary" type="button" (click)="addPhone()">
+          Add another number
+        </button>
       </fieldset>
 
       @if (sendFailed()) {
         <p class="field-error" role="alert">We could not send your order. Please try again.</p>
       }
-      <button type="submit" class="main-button">
+      <button appButton type="submit">
         {{ checkout().submitting() ? 'Sending your order...' : 'Place order' }}
       </button>
     </form>

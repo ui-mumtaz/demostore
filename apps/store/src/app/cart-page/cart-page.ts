@@ -2,10 +2,10 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cart } from '../cart';
-import { QuantityStepper } from '@demostore/ui';
+import { Button, QuantityStepper } from '@demostore/ui';
 
 @Component({
-  imports: [CurrencyPipe, QuantityStepper, RouterLink],
+  imports: [Button, CurrencyPipe, QuantityStepper, RouterLink],
   selector: 'app-cart-page',
   templateUrl: './cart-page.html',
 })

@@ -1,3 +1,4 @@
+import { Button } from '@demostore/ui';
 import { Component, inject, signal } from '@angular/core';
 import {
   applyEach,
@@ -14,7 +15,7 @@ import { Order, OrderRequest } from '@demostore/models';
 import { Orders } from '@demostore/data';
 
 @Component({
-  imports: [FieldErrors, FormField, FormRoot],
+  imports: [Button, FieldErrors, FormField, FormRoot],
   selector: 'app-checkout-page',
   templateUrl: './checkout-page.html',
 })

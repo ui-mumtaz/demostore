@@ -3,6 +3,7 @@
   <p>
     @for (filter of filters; track filter) {
       <button
+        appButton
         type="button"
         [attr.aria-pressed]="store.filter() === filter"
         (click)="store.showOnly(filter)"
@@ -23,11 +24,11 @@
           Order {{ order.id }}, {{ order.customer }}: {{ order.total | currency }},
           {{ order.status }}
           @if (order.status === 'new') {
-            <button type="button" (click)="store.changeStatus(order.id, 'packed')">
+            <button appButton type="button" (click)="store.changeStatus(order.id, 'packed')">
               Mark as packed
             </button>
           } @else if (order.status === 'packed') {
-            <button type="button" (click)="store.changeStatus(order.id, 'sent')">
+            <button appButton type="button" (click)="store.changeStatus(order.id, 'sent')">
               Mark as sent
             </button>
           }

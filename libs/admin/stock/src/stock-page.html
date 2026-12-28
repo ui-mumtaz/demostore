@@ -11,7 +11,7 @@
             Stock
             <input #stock type="number" min="0" [value]="product.stock" />
           </label>
-          <button type="button" (click)="save(product, stock.valueAsNumber)">
+          <button appButton type="button" (click)="save(product, stock.valueAsNumber)">
             Save {{ product.name }}
           </button>
         </li>
