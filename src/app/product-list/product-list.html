@@ -2,7 +2,7 @@
 
 <div class="search">
   <label for="search">Search products</label>
-  <input #box id="search" type="search" autocomplete="off" (input)="search(box.value)" />
+  <input #box id="search" type="search" autocomplete="off" (input)="terms.next(box.value)" />
 </div>
 
 <div class="grid">
