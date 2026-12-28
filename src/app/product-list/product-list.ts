@@ -12,11 +12,11 @@ export class ProductList {
   protected readonly cartCount = signal(0);
 
   protected readonly products = PRODUCTS;
-  protected deliveryNote = 'Checking delivery...';
+  protected readonly deliveryNote = signal('Checking delivery...');
 
   constructor() {
     setTimeout(() => {
-      this.deliveryNote = 'Free delivery today';
+      this.deliveryNote.set('Free delivery today');
     }, 2000);
   }
 
