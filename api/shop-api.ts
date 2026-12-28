@@ -59,7 +59,10 @@ export function createShopApi(products: Product[]) {
     }
     const id = request.path.match(/^\/api\/products\/(\d+)$/)?.[1];
     const product = products.find((item) => item.id === Number(id));
-    if (request.method === 'GET' && product) {
+    if (request.method === 'PATCH' && product) {
+      product.stock = (request.body as Pick<Product, 'stock'>).stock;
+    }
+    if (product) {
       return { status: 200, body: product, delay: 200 };
     }
     return { status: 404, body: { message: 'Not found' }, delay: 0 };

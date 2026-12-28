@@ -9,7 +9,8 @@
     "build": "nx run-many -t build",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
-    "graph": "nx graph"
+    "graph": "nx graph",
+    "admin": "nx serve admin"
   },
   "private": true,
   "packageManager": "npm@10.9.9",

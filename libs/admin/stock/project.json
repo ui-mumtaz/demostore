@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "admin-stock",
+  "projectType": "library",
+  "sourceRoot": "libs/admin/stock/src",
+  "prefix": "app",
+  "tags": ["scope:admin"]
+}

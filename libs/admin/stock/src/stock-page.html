@@ -1,0 +1,24 @@
+<section class="page">
+  <h2>Stock</h2>
+  @if (products.error()) {
+    <p role="alert">We cannot show the stock right now.</p>
+  } @else if (products.hasValue()) {
+    <ul class="lines">
+      @for (product of products.value(); track product.id) {
+        <li>
+          {{ product.name }}, {{ product.price | currency }}
+          <label>
+            Stock
+            <input #stock type="number" min="0" [value]="product.stock" />
+          </label>
+          <button type="button" (click)="save(product, stock.valueAsNumber)">
+            Save {{ product.name }}
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p role="status">Loading the stock...</p>
+  }
+  <p role="status">{{ message() }}</p>
+</section>

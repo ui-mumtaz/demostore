@@ -19,18 +19,7 @@
   } @else {
     <ul class="lines">
       @for (order of store.visibleOrders(); track order.id) {
-        <li>
-          Order {{ order.id }}: {{ order.total | currency }}, {{ order.status }}
-          @if (order.status === 'new') {
-            <button type="button" (click)="store.changeStatus(order.id, 'packed')">
-              Mark as packed
-            </button>
-          } @else if (order.status === 'packed') {
-            <button type="button" (click)="store.changeStatus(order.id, 'sent')">
-              Mark as sent
-            </button>
-          }
-        </li>
+        <li>Order {{ order.id }}: {{ order.total | currency }}, {{ order.status }}</li>
       } @empty {
         <li>No orders here.</li>
       }

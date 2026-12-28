@@ -1,0 +1,40 @@
+<section class="page">
+  <h2>All orders</h2>
+  <p>
+    @for (filter of filters; track filter) {
+      <button
+        type="button"
+        [attr.aria-pressed]="store.filter() === filter"
+        (click)="store.showOnly(filter)"
+      >
+        {{ filter }}
+      </button>
+    }
+    New orders: {{ store.newCount() }}
+  </p>
+  @if (store.failed()) {
+    <p role="alert">We cannot show the orders right now.</p>
+  } @else if (store.loading()) {
+    <p role="status">Loading the orders...</p>
+  } @else {
+    <ul class="lines">
+      @for (order of store.visibleOrders(); track order.id) {
+        <li>
+          Order {{ order.id }}, {{ order.customer }}: {{ order.total | currency }},
+          {{ order.status }}
+          @if (order.status === 'new') {
+            <button type="button" (click)="store.changeStatus(order.id, 'packed')">
+              Mark as packed
+            </button>
+          } @else if (order.status === 'packed') {
+            <button type="button" (click)="store.changeStatus(order.id, 'sent')">
+              Mark as sent
+            </button>
+          }
+        </li>
+      } @empty {
+        <li>No orders here.</li>
+      }
+    </ul>
+  }
+</section>
