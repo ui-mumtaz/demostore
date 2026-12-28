@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Product } from '../product';
 
 @Component({
@@ -8,6 +8,8 @@ import { Product } from '../product';
   templateUrl: './product-list.html',
 })
 export class ProductList {
+  protected readonly cartCount = signal(0);
+
   protected readonly product: Product = {
     id: 1,
     name: 'Canvas Backpack',
@@ -15,4 +17,8 @@ export class ProductList {
     image: 'images/backpack.svg',
     stock: 8,
   };
+
+  protected addToCart(): void {
+    this.cartCount.update((count) => count + 1);
+  }
 }

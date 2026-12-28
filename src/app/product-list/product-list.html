@@ -1,8 +1,10 @@
+<p class="cart-line">Cart: {{ cartCount() }}</p>
+
 <main class="grid">
   <article class="card">
     <img [src]="product.image" [alt]="product.name" />
     <h2>{{ product.name }}</h2>
     <p class="price">{{ product.price }}</p>
-    <button type="button">Add to cart</button>
+    <button type="button" (click)="addToCart()">Add to cart</button>
   </article>
 </main>
