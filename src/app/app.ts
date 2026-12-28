@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Cart } from './cart';
-import { ProductList } from './product-list/product-list';
 
 @Component({
-  imports: [ProductList],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

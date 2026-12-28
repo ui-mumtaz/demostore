@@ -1,0 +1,10 @@
+<section class="page">
+  <h2>Your cart</h2>
+  <ul class="lines">
+    @for (item of cart.items(); track $index) {
+      <li>{{ item.name }}: {{ item.price | currency }}</li>
+    } @empty {
+      <li>Your cart is empty. <a routerLink="/">Find a product</a></li>
+    }
+  </ul>
+</section>

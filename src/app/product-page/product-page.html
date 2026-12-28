@@ -1,0 +1,11 @@
+<section class="page">
+  <a routerLink="/">Back to all products</a>
+  @if (product(); as product) {
+    <h2>{{ product.name }}</h2>
+    <img [src]="product.image" [alt]="product.name" width="320" height="200" />
+    <p class="price">{{ product.price | currency }}</p>
+    <button type="button" class="main-button" (click)="cart.add(product)">Add to cart</button>
+  } @else {
+    <h2>We do not have this product.</h2>
+  }
+</section>
