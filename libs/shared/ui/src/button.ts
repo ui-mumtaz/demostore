@@ -22,7 +22,7 @@ import { Component, input } from '@angular/core';
       outline-offset: 2px;
     }
     :host(.secondary) {
-      color: #a78bfa;
+      color: var(--color-brand);
       background: var(--color-surface);
     }
     :host(:disabled) {
