@@ -1,3 +1,4 @@
+import { AdminOffline } from './admin-offline/admin-offline';
 import { loadRemoteModule } from '@angular-architects/native-federation';
 import { Routes } from '@angular/router';
 import { loginGuard } from './login-guard';
@@ -58,7 +59,10 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    loadChildren: () => loadRemoteModule('admin', './routes').then((file) => file.routes),
+    loadChildren: () =>
+      loadRemoteModule('admin', './routes')
+        .then((file) => file.routes)
+        .catch(() => [{ path: '**', component: AdminOffline }]),
   },
   {
     path: '**',
