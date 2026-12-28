@@ -1,6 +1,6 @@
 import { Button } from '@demostore/ui';
 import { Component, DestroyRef, inject } from '@angular/core';
-import { StockFeed } from '../stock-feed';
+import { StockFeed } from '@demostore/data';
 
 @Component({
   imports: [Button],

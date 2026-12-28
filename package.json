@@ -11,6 +11,7 @@
     "lint": "nx run-many -t lint",
     "graph": "nx graph",
     "admin": "nx serve admin",
+    "examples": "nx serve examples",
     "storybook": "storybook dev -p 6006 -c libs/shared/ui/.storybook",
     "build-storybook": "storybook build -c libs/shared/ui/.storybook -o dist/storybook"
   },

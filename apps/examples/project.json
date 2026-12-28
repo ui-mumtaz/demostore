@@ -1,0 +1,68 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "examples",
+  "projectType": "application",
+  "sourceRoot": "apps/examples/src",
+  "prefix": "admin",
+  "tags": ["scope:shared"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "defaultConfiguration": "production",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/examples",
+        "browser": "apps/examples/src/main.ts",
+        "tsConfig": "apps/examples/tsconfig.app.json",
+        "assets": [],
+        "styles": ["libs/shared/ui/src/styles.css", "apps/examples/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kB",
+              "maximumError": "1MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kB",
+              "maximumError": "8kB"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "continuous": true,
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4400,
+        "proxyConfig": "proxy.conf.json"
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "examples:build:production"
+        },
+        "development": {
+          "buildTarget": "examples:build:development"
+        }
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "buildTarget": "examples:build:development",
+        "tsConfig": "apps/examples/tsconfig.spec.json"
+      }
+    }
+  }
+}

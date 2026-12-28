@@ -31,31 +31,6 @@ export const routes: Routes = [
     title: 'Orders | DemoStore',
   },
   {
-    path: 'examples/reactive-phones',
-    loadComponent: () => import('./examples/reactive-phones').then((file) => file.ReactivePhones),
-    title: 'Reactive Forms | DemoStore',
-  },
-  {
-    path: 'examples/checks',
-    loadComponent: () => import('./examples/checks').then((file) => file.Checks),
-    title: 'Checks | DemoStore',
-  },
-  {
-    path: 'examples/live-stock',
-    loadComponent: () => import('./examples/live-stock').then((file) => file.LiveStock),
-    title: 'Live stock | DemoStore',
-  },
-  {
-    path: 'examples/update-bugs',
-    loadComponent: () => import('./examples/update-bugs').then((file) => file.UpdateBugs),
-    title: 'Update bugs | DemoStore',
-  },
-  {
-    path: 'examples/classic-orders',
-    loadChildren: () =>
-      import('./examples/classic-orders/routes').then((file) => file.classicOrdersRoutes),
-  },
-  {
     path: '**',
     loadComponent: () => import('./not-found/not-found').then((file) => file.NotFound),
     title: 'Page not found | DemoStore',
