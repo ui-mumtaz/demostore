@@ -36,7 +36,10 @@ export class CheckoutPage {
     (path) => {
       required(path.name, { message: 'Please enter your name.' });
       required(path.address, { message: 'Please enter your address.' });
-      required(path.postcode, { message: 'Please enter your postcode.' });
+      required(path.postcode, {
+        message: 'Please enter your postcode.',
+        when: ({ valueOf }) => valueOf(path.delivery) === 'home',
+      });
       applyEach(path.phones, (phone) => {
         required(phone.number, { message: 'Please enter a phone number.' });
         pattern(phone.number, /^\+?[0-9 ]{7,15}$/, { message: 'Use 7 to 15 numbers.' });
