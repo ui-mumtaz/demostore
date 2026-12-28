@@ -15,6 +15,11 @@ export const routes: Routes = [
     title: 'Cart | DemoStore',
   },
   {
+    path: 'checkout',
+    loadComponent: () => import('./checkout-page/checkout-page').then((file) => file.CheckoutPage),
+    title: 'Checkout | DemoStore',
+  },
+  {
     path: 'login',
     loadComponent: () => import('./login-page/login-page').then((file) => file.LoginPage),
     title: 'Log in | DemoStore',

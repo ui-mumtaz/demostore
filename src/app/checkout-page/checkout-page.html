@@ -1,0 +1,27 @@
+<section class="page">
+  <h2>Checkout</h2>
+  <form class="form" [formRoot]="checkout">
+    <label>
+      Full name
+      <input autocomplete="name" [formField]="checkout.name" />
+    </label>
+
+    <fieldset>
+      <legend>Delivery</legend>
+      <label><input type="radio" value="home" [formField]="checkout.delivery" /> To my home</label>
+      <label><input type="radio" value="pickup" [formField]="checkout.delivery" /> I pick it up</label>
+    </fieldset>
+
+    <label>
+      Address
+      <input autocomplete="street-address" [formField]="checkout.address" />
+    </label>
+
+    <label>
+      Postcode
+      <input autocomplete="postal-code" [formField]="checkout.postcode" />
+    </label>
+
+    <button type="submit" class="main-button">Place order</button>
+  </form>
+</section>
