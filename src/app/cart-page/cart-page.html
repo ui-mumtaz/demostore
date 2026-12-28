@@ -16,6 +16,18 @@
     }
   </ul>
   @if (cart.count() > 0) {
+    <p>
+      <label for="code">Discount code</label>
+      <input
+        #code
+        id="code"
+        [value]="cart.discountCode()"
+        (input)="cart.discountCode.set(code.value)"
+      />
+    </p>
+    @if (cart.discount() > 0) {
+      <p>Discount: -{{ cart.discount() | currency }}</p>
+    }
     <p class="price">Total: {{ cart.total() | currency }}</p>
     <a routerLink="/checkout">Go to checkout</a>
   }

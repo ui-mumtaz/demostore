@@ -12,9 +12,15 @@ export class Cart {
   readonly message = signal('');
 
   readonly count = computed(() => this.lines().reduce((sum, line) => sum + line.quantity, 0));
-  readonly total = computed(() =>
+  readonly discountCode = signal('');
+
+  readonly subtotal = computed(() =>
     this.lines().reduce((sum, line) => sum + line.product.price * line.quantity, 0),
   );
+  readonly discount = computed(() =>
+    this.discountCode().trim().toUpperCase() === 'SAVE10' ? this.subtotal() * 0.1 : 0,
+  );
+  readonly total = computed(() => this.subtotal() - this.discount());
 
   constructor() {
     // An effect talks to the world outside of our signals.
@@ -41,6 +47,7 @@ export class Cart {
 
   clear(): void {
     this.lines.set([]);
+    this.discountCode.set('');
     this.message.set('');
   }
 }
