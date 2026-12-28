@@ -47,13 +47,22 @@ function showCart(): void {
   cartTotal.textContent = String(getTotal(cart));
 }
 
+function toProduct(raw: any): Product {
+  const price = Number(raw.price);
+  if (Number.isNaN(price)) {
+    throw new Error(`Product ${raw.id} has a wrong price: ${raw.price}`);
+  }
+  return { ...raw, price };
+}
+
 async function loadJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   return response.json();
 }
 
 async function showProducts(): Promise<void> {
-  const products = await loadJson<Product[]>('products.json');
+  const rawProducts = await loadJson<unknown[]>('products.json');
+  const products = rawProducts.map(toProduct);
   grid.append(...products.map(createCard));
 }
 
