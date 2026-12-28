@@ -1,65 +1,75 @@
 <section class="page">
   <h2>Checkout</h2>
-  <form class="form" [formRoot]="checkout">
-    <label>
-      Full name
-      <input
-        autocomplete="name"
-        [formField]="checkout.name"
-        [attr.aria-invalid]="checkout.name().touched() && checkout.name().invalid()"
-        aria-describedby="name-errors"
-      />
-    </label>
-    <app-field-errors id="name-errors" [field]="checkout.name" />
+  @if (placedOrder(); as order) {
+    <p role="status">Thank you, {{ order.customer }}. Your order number is {{ order.id }}.</p>
+  } @else {
+    <form class="form" [formRoot]="checkout">
+      <label>
+        Full name
+        <input
+          autocomplete="name"
+          [formField]="checkout.name"
+          [attr.aria-invalid]="checkout.name().touched() && checkout.name().invalid()"
+          aria-describedby="name-errors"
+        />
+      </label>
+      <app-field-errors id="name-errors" [field]="checkout.name" />
 
-    <fieldset>
-      <legend>Delivery</legend>
-      <label><input type="radio" value="home" [formField]="checkout.delivery" /> To my home</label>
-      <label><input type="radio" value="pickup" [formField]="checkout.delivery" /> I pick it up</label>
-    </fieldset>
+      <fieldset>
+        <legend>Delivery</legend>
+        <label
+          ><input type="radio" value="home" [formField]="checkout.delivery" /> To my home</label
+        >
+        <label
+          ><input type="radio" value="pickup" [formField]="checkout.delivery" /> I pick it up</label
+        >
+      </fieldset>
 
-    <label>
-      Address
-      <input
-        autocomplete="street-address"
-        [formField]="checkout.address"
-        [attr.aria-invalid]="checkout.address().touched() && checkout.address().invalid()"
-        aria-describedby="address-errors"
-      />
-    </label>
-    <app-field-errors id="address-errors" [field]="checkout.address" />
+      <label>
+        Address
+        <input
+          autocomplete="street-address"
+          [formField]="checkout.address"
+          [attr.aria-invalid]="checkout.address().touched() && checkout.address().invalid()"
+          aria-describedby="address-errors"
+        />
+      </label>
+      <app-field-errors id="address-errors" [field]="checkout.address" />
 
-    <label>
-      Postcode
-      <input
-        autocomplete="postal-code"
-        [formField]="checkout.postcode"
-        [attr.aria-invalid]="checkout.postcode().touched() && checkout.postcode().invalid()"
-        aria-describedby="postcode-errors"
-      />
-    </label>
-    <app-field-errors id="postcode-errors" [field]="checkout.postcode" />
+      <label>
+        Postcode
+        <input
+          autocomplete="postal-code"
+          [formField]="checkout.postcode"
+          [attr.aria-invalid]="checkout.postcode().touched() && checkout.postcode().invalid()"
+          aria-describedby="postcode-errors"
+        />
+      </label>
+      <app-field-errors id="postcode-errors" [field]="checkout.postcode" />
 
-    <fieldset>
-      <legend>Phone numbers</legend>
-      @for (phone of checkout.phones; track phone; let i = $index) {
-        <div class="phone-row">
-          <input
-            type="tel"
-            [formField]="phone.number"
-            [attr.aria-label]="'Phone number ' + (i + 1)"
-            [attr.aria-invalid]="phone.number().touched() && phone.number().invalid()"
-          />
-          @if (checkout.phones.length > 1) {
-            <button type="button" (click)="removePhone(i)">Remove</button>
-          }
-        </div>
-        <app-field-errors [field]="phone.number" />
-      }
-      <app-field-errors [field]="checkout.phones" />
-      <button type="button" (click)="addPhone()">Add another number</button>
-    </fieldset>
+      <fieldset>
+        <legend>Phone numbers</legend>
+        @for (phone of checkout.phones; track phone; let i = $index) {
+          <div class="phone-row">
+            <input
+              type="tel"
+              [formField]="phone.number"
+              [attr.aria-label]="'Phone number ' + (i + 1)"
+              [attr.aria-invalid]="phone.number().touched() && phone.number().invalid()"
+            />
+            @if (checkout.phones.length > 1) {
+              <button type="button" (click)="removePhone(i)">Remove</button>
+            }
+          </div>
+          <app-field-errors [field]="phone.number" />
+        }
+        <app-field-errors [field]="checkout.phones" />
+        <button type="button" (click)="addPhone()">Add another number</button>
+      </fieldset>
 
-    <button type="submit" class="main-button">Place order</button>
-  </form>
+      <button type="submit" class="main-button">
+        {{ checkout().submitting() ? 'Sending your order...' : 'Place order' }}
+      </button>
+    </form>
+  }
 </section>

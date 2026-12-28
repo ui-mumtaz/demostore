@@ -10,7 +10,7 @@ import {
 } from '@angular/forms/signals';
 import { Cart } from '../cart';
 import { FieldErrors } from '../field-errors/field-errors';
-import { Order } from '../order';
+import { Order, OrderRequest } from '../order';
 import { Orders } from '../orders';
 
 @Component({
@@ -31,20 +31,45 @@ export class CheckoutPage {
     phones: [{ number: '' }],
   });
 
-  protected readonly checkout = form(this.model, (path) => {
-    required(path.name, { message: 'Please enter your name.' });
-    required(path.address, { message: 'Please enter your address.' });
-    required(path.postcode, { message: 'Please enter your postcode.' });
-    applyEach(path.phones, (phone) => {
-      required(phone.number, { message: 'Please enter a phone number.' });
-      pattern(phone.number, /^\+?[0-9 ]{7,15}$/, { message: 'Use 7 to 15 numbers.' });
-    });
-    validate(path.phones, ({ value }) => {
-      const numbers = value().map((phone) => phone.number.replaceAll(' ', ''));
-      const hasDouble = new Set(numbers).size < numbers.length;
-      return hasDouble ? { kind: 'double', message: 'Each number must be different.' } : null;
-    });
-  });
+  protected readonly checkout = form(
+    this.model,
+    (path) => {
+      required(path.name, { message: 'Please enter your name.' });
+      required(path.address, { message: 'Please enter your address.' });
+      required(path.postcode, { message: 'Please enter your postcode.' });
+      applyEach(path.phones, (phone) => {
+        required(phone.number, { message: 'Please enter a phone number.' });
+        pattern(phone.number, /^\+?[0-9 ]{7,15}$/, { message: 'Use 7 to 15 numbers.' });
+      });
+      validate(path.phones, ({ value }) => {
+        const numbers = value().map((phone) => phone.number.replaceAll(' ', ''));
+        const hasDouble = new Set(numbers).size < numbers.length;
+        return hasDouble ? { kind: 'double', message: 'Each number must be different.' } : null;
+      });
+    },
+    {
+      submission: {
+        action: async () => {
+          const order = await this.orders.place(this.createRequest());
+          this.placedOrder.set(order);
+          this.cart.items.set([]);
+        },
+        onInvalid: (field) => {
+          field().errorSummary()[0]?.fieldTree().focusBoundControl();
+        },
+      },
+    },
+  );
+
+  private createRequest(): OrderRequest {
+    const { name, address, phones } = this.model();
+    return {
+      customer: name,
+      address,
+      phones: phones.map((phone) => phone.number),
+      total: this.cart.items().reduce((total, item) => total + item.price, 0),
+    };
+  }
 
   protected addPhone(): void {
     this.checkout.phones().value.update((phones) => [...phones, { number: '' }]);
