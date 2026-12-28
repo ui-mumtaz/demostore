@@ -1,4 +1,4 @@
-import { computed, effect, Service, signal } from '@angular/core';
+import { computed, effect, Service, signal, Signal } from '@angular/core';
 import { Product } from './product';
 
 export interface CartLine {
@@ -8,8 +8,11 @@ export interface CartLine {
 
 @Service()
 export class Cart {
-  readonly lines = signal<CartLine[]>([]);
-  readonly message = signal('');
+  private readonly linesState = signal<CartLine[]>([]);
+  private readonly messageState = signal('');
+
+  readonly lines: Signal<readonly Readonly<CartLine>[]> = this.linesState.asReadonly();
+  readonly message = this.messageState.asReadonly();
 
   readonly count = computed(() => this.lines().reduce((sum, line) => sum + line.quantity, 0));
   readonly discountCode = signal('');
@@ -32,13 +35,13 @@ export class Cart {
     if (line) {
       this.setQuantity(product.id, line.quantity + quantity);
     } else {
-      this.lines.update((lines) => [...lines, { product, quantity }]);
+      this.linesState.update((lines) => [...lines, { product, quantity }]);
     }
-    this.message.set(`${product.name} added. Your total is now $${this.total().toFixed(2)}.`);
+    this.messageState.set(`${product.name} added. Your total is now $${this.total().toFixed(2)}.`);
   }
 
   setQuantity(productId: number, quantity: number): void {
-    this.lines.update((lines) =>
+    this.linesState.update((lines) =>
       lines
         .map((line) => (line.product.id === productId ? { ...line, quantity } : line))
         .filter((line) => line.quantity > 0),
@@ -46,8 +49,8 @@ export class Cart {
   }
 
   clear(): void {
-    this.lines.set([]);
+    this.linesState.set([]);
     this.discountCode.set('');
-    this.message.set('');
+    this.messageState.set('');
   }
 }
