@@ -25,4 +25,9 @@ export const routes: Routes = [
     loadComponent: () => import('./orders-page/orders-page').then((file) => file.OrdersPage),
     title: 'Orders | DemoStore',
   },
+  {
+    path: '**',
+    loadComponent: () => import('./not-found/not-found').then((file) => file.NotFound),
+    title: 'Page not found | DemoStore',
+  },
 ];
