@@ -5,7 +5,11 @@
     <h2>{{ item.name }}</h2>
     <img [src]="item.image" [alt]="item.name" width="320" height="200" />
     <p class="price">{{ item.price | currency }}</p>
-    <button type="button" class="main-button" (click)="cart.add(item)">Add to cart</button>
+    <p><app-quantity-stepper [name]="item.name" [min]="1" [(quantity)]="quantity" /></p>
+    <button type="button" class="main-button" (click)="cart.add(item, quantity())">
+      Add to cart
+    </button>
+    <p><a [routerLink]="['/products', item.id + 1]">Next product</a></p>
   } @else if (product.isLoading()) {
     <p role="status">Loading the product...</p>
   } @else if (product.statusCode() === 404) {

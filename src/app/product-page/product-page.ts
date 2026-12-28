@@ -1,11 +1,12 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject, input, numberAttribute } from '@angular/core';
+import { Component, inject, input, numberAttribute, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cart } from '../cart';
 import { Catalog } from '../catalog';
+import { QuantityStepper } from '../quantity-stepper/quantity-stepper';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, QuantityStepper, RouterLink],
   selector: 'app-product-page',
   templateUrl: './product-page.html',
 })
@@ -14,4 +15,5 @@ export class ProductPage {
 
   readonly id = input.required({ transform: numberAttribute });
   protected readonly product = inject(Catalog).find(this.id);
+  protected readonly quantity = signal(1);
 }

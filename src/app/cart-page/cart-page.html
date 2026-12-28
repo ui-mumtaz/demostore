@@ -3,7 +3,12 @@
   <ul class="lines">
     @for (line of cart.lines(); track line.product.id) {
       <li>
-        {{ line.quantity }} x {{ line.product.name }}:
+        <app-quantity-stepper
+          [name]="line.product.name"
+          [quantity]="line.quantity"
+          (quantityChange)="cart.setQuantity(line.product.id, $event)"
+        />
+        {{ line.product.name }}:
         {{ line.product.price * line.quantity | currency }}
       </li>
     } @empty {
