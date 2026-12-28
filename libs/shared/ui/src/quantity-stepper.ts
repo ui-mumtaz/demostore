@@ -1,5 +1,4 @@
 import { Component, input, model } from '@angular/core';
-import { StockPage } from '@demostore/admin-stock';
 
 @Component({
   selector: 'app-quantity-stepper',
@@ -23,8 +22,6 @@ import { StockPage } from '@demostore/admin-stock';
   `,
 })
 export class QuantityStepper {
-  protected readonly stockPage = StockPage;
-
   readonly name = input.required<string>();
   readonly min = input(0);
   readonly quantity = model.required<number>();
