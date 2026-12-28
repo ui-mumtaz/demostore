@@ -51,6 +51,11 @@ export const routes: Routes = [
     title: 'Update bugs | DemoStore',
   },
   {
+    path: 'examples/classic-orders',
+    loadChildren: () =>
+      import('./examples/classic-orders/routes').then((file) => file.classicOrdersRoutes),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found/not-found').then((file) => file.NotFound),
     title: 'Page not found | DemoStore',

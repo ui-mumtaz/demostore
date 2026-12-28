@@ -1,0 +1,21 @@
+<section class="page">
+  <h2>Orders with the classic Store</h2>
+  @if (failed()) {
+    <p role="alert">We cannot show the orders right now.</p>
+  } @else {
+    <ul class="lines">
+      @for (order of orders(); track order.id) {
+        <li>
+          Order {{ order.id }}: {{ order.total | currency }}, {{ order.status }}
+          @if (order.status === 'new') {
+            <button type="button" (click)="changeStatus(order.id, 'packed')">Mark as packed</button>
+          } @else if (order.status === 'packed') {
+            <button type="button" (click)="changeStatus(order.id, 'sent')">Mark as sent</button>
+          }
+        </li>
+      } @empty {
+        <li>No orders here.</li>
+      }
+    </ul>
+  }
+</section>
