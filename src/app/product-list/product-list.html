@@ -1,13 +1,7 @@
 <p class="delivery">{{ deliveryNote() }}</p>
 
-@if (cartCount() > 0) {
-  <p class="cart-line">Items in your cart: {{ cartCount() }}</p>
-} @else {
-  <p class="cart-line">Your cart is empty.</p>
-}
-
-<main class="grid">
-  @for (product of products; track product.id) {
-    <app-product-card [product]="product" (add)="addToCart()" />
+<div class="grid">
+  @for (product of catalog.products; track product.id) {
+    <app-product-card [product]="product" (add)="cart.add($event)" />
   }
-</main>
+</div>
