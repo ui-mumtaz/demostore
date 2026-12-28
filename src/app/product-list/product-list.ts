@@ -12,6 +12,13 @@ export class ProductList {
   protected readonly cartCount = signal(0);
 
   protected readonly products = PRODUCTS;
+  protected deliveryNote = 'Checking delivery...';
+
+  constructor() {
+    setTimeout(() => {
+      this.deliveryNote = 'Free delivery today';
+    }, 2000);
+  }
 
   protected addToCart(): void {
     this.cartCount.update((count) => count + 1);
