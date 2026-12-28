@@ -1,8 +1,9 @@
+import { CurrencyPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { PRODUCTS } from '../products';
 
 @Component({
-  imports: [],
+  imports: [CurrencyPipe],
   selector: 'app-product-list',
   styleUrl: './product-list.css',
   templateUrl: './product-list.html',
