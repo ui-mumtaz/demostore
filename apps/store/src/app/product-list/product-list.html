@@ -32,15 +32,14 @@
       </div>
     }
   </div>
+  <section class="popular">
+    <h2>Popular this week</h2>
+    @defer (on viewport) {
+      <app-popular-chart />
+    } @placeholder {
+      <div class="chart-place">The chart appears here.</div>
+    } @error {
+      <p>We cannot show the chart right now.</p>
+    }
+  </section>
 }
-
-<section class="popular">
-  <h2>Popular this week</h2>
-  @defer (on viewport) {
-    <app-popular-chart />
-  } @placeholder {
-    <div class="chart-place">The chart appears here.</div>
-  } @error {
-    <p>We cannot show the chart right now.</p>
-  }
-</section>
