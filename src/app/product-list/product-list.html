@@ -1,7 +1,12 @@
 <p class="delivery">{{ deliveryNote() }}</p>
 
+<div class="search">
+  <label for="search">Search products</label>
+  <input #box id="search" type="search" autocomplete="off" (input)="search(box.value)" />
+</div>
+
 <div class="grid">
-  @for (product of catalog.products; track product.id) {
+  @for (product of products(); track product.id) {
     <app-product-card [product]="product" (add)="cart.add($event)" />
   }
 </div>
