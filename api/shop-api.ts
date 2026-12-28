@@ -1,9 +1,12 @@
+import type { Order, OrderRequest } from '../src/app/order';
 import type { Product } from '../src/app/product';
 
 export interface ApiRequest {
   method: string;
   path: string;
   query: URLSearchParams;
+  body?: unknown;
+  orderKey?: string;
 }
 
 export interface ApiResponse {
@@ -14,6 +17,20 @@ export interface ApiResponse {
 
 // All rules of our fake shop server. It knows nothing about the network.
 export function createShopApi(products: Product[]) {
+  const orders: Order[] = [];
+  const usedKeys = new Map<string, Order>();
+
+  function placeOrder(order: OrderRequest, key: string): ApiResponse {
+    const existing = usedKeys.get(key);
+    if (existing) {
+      return { status: 200, body: existing, delay: 200 };
+    }
+    const created: Order = { ...order, id: orders.length + 1 };
+    orders.push(created);
+    usedKeys.set(key, created);
+    return { status: 201, body: created, delay: 800 };
+  }
+
   function searchProducts(text: string): ApiResponse {
     const found = products.filter((product) => product.name.toLowerCase().includes(text));
     // Short searches are slow on purpose, so we can see what happens.
@@ -24,6 +41,15 @@ export function createShopApi(products: Product[]) {
   return function handle(request: ApiRequest): ApiResponse {
     if (request.method === 'GET' && request.path === '/api/products') {
       return searchProducts((request.query.get('q') ?? '').toLowerCase());
+    }
+    if (request.path === '/api/orders' && request.method === 'GET') {
+      return { status: 200, body: orders, delay: 200 };
+    }
+    if (request.path === '/api/orders' && request.method === 'POST') {
+      if (!request.orderKey) {
+        return { status: 400, body: { message: 'The order key is missing' }, delay: 0 };
+      }
+      return placeOrder(request.body as OrderRequest, request.orderKey);
     }
     const id = request.path.match(/^\/api\/products\/(\d+)$/)?.[1];
     const product = products.find((item) => item.id === Number(id));

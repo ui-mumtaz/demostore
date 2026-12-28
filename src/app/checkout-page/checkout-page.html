@@ -67,6 +67,7 @@
         <button type="button" (click)="addPhone()">Add another number</button>
       </fieldset>
 
+      <div role="alert"><app-field-errors [field]="checkout" /></div>
       <button type="submit" class="main-button">
         {{ checkout().submitting() ? 'Sending your order...' : 'Place order' }}
       </button>

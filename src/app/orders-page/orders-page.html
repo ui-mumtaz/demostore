@@ -1,10 +1,16 @@
 <section class="page">
   <h2>Orders of {{ auth.userName() }}</h2>
-  <ul class="lines">
-    @for (order of orders.list(); track order.id) {
-      <li>Order {{ order.id }}: {{ order.total | currency }}, {{ order.address }}</li>
-    } @empty {
-      <li>You have no orders yet.</li>
-    }
-  </ul>
+  @if (orders.list.hasValue()) {
+    <ul class="lines">
+      @for (order of orders.list.value(); track order.id) {
+        <li>Order {{ order.id }}: {{ order.total | currency }}, {{ order.address }}</li>
+      } @empty {
+        <li>You have no orders yet.</li>
+      }
+    </ul>
+  } @else if (orders.list.isLoading()) {
+    <p role="status">Loading your orders...</p>
+  } @else {
+    <p role="alert">We cannot show your orders right now.</p>
+  }
 </section>

@@ -1,15 +1,18 @@
-import { Service, signal } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { Order, OrderRequest } from './order';
 
 @Service()
 export class Orders {
-  readonly list = signal<Order[]>([]);
+  private readonly http = inject(HttpClient);
+  readonly list = httpResource<Order[]>(() => '/api/orders');
 
-  // Waits like a slow server. Chapter 7 replaces it with a real request.
-  async place(request: OrderRequest): Promise<Order> {
-    await new Promise((done) => setTimeout(done, 1500));
-    const order = { ...request, id: this.list().length + 1 };
-    this.list.update((orders) => [...orders, order]);
+  async place(request: OrderRequest, orderKey: string): Promise<Order> {
+    const order = await firstValueFrom(
+      this.http.post<Order>('/api/orders', request, { headers: { 'Idempotency-Key': orderKey } }),
+    );
+    this.list.reload();
     return order;
   }
 }

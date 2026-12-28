@@ -21,6 +21,7 @@ import { Orders } from '../orders';
 export class CheckoutPage {
   private readonly cart = inject(Cart);
   private readonly orders = inject(Orders);
+  private readonly orderKey = crypto.randomUUID();
   protected readonly placedOrder = signal<Order | null>(null);
 
   protected readonly model = signal({
@@ -53,9 +54,14 @@ export class CheckoutPage {
     {
       submission: {
         action: async () => {
-          const order = await this.orders.place(this.createRequest());
-          this.placedOrder.set(order);
-          this.cart.items.set([]);
+          try {
+            const order = await this.orders.place(this.createRequest(), this.orderKey);
+            this.placedOrder.set(order);
+            this.cart.items.set([]);
+            return null;
+          } catch {
+            return { kind: 'server', message: 'We could not send your order. Please try again.' };
+          }
         },
         onInvalid: (field) => {
           field().errorSummary()[0]?.fieldTree().focusBoundControl();
