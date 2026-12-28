@@ -1,14 +1,26 @@
 import { computed, effect, Service, signal, Signal } from '@angular/core';
 import { Product } from './product';
+import { readStorage, writeStorage } from './storage';
 
 export interface CartLine {
   product: Product;
   quantity: number;
 }
 
+const STORAGE_KEY = 'demostore-cart';
+
+function isCart(data: unknown): data is CartLine[] {
+  return (
+    Array.isArray(data) &&
+    data.every(
+      (line) => typeof line?.quantity === 'number' && typeof line?.product?.price === 'number',
+    )
+  );
+}
+
 @Service()
 export class Cart {
-  private readonly linesState = signal<CartLine[]>([]);
+  private readonly linesState = signal<CartLine[]>(readStorage(STORAGE_KEY, isCart, []));
   private readonly messageState = signal('');
 
   readonly lines: Signal<readonly Readonly<CartLine>[]> = this.linesState.asReadonly();
@@ -26,8 +38,7 @@ export class Cart {
   readonly total = computed(() => this.subtotal() - this.discount());
 
   constructor() {
-    // An effect talks to the world outside of our signals.
-    effect(() => console.log('Cart total:', this.total()));
+    effect(() => writeStorage(STORAGE_KEY, this.lines()));
   }
 
   add(product: Product, quantity = 1): void {
