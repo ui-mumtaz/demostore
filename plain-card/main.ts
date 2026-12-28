@@ -6,10 +6,14 @@ interface Product {
   stock: number;
 }
 
+interface RawProduct extends Omit<Product, 'price'> {
+  price: number | string;
+}
+
 const grid = document.querySelector<HTMLElement>('#products')!;
 const cartCount = document.querySelector<HTMLElement>('#cart-count')!;
 const cartTotal = document.querySelector<HTMLElement>('#cart-total')!;
-const cart: number[] = [];
+const cart: Product[] = [];
 
 function createCard(product: Product): HTMLElement {
   const card = document.createElement('article');
@@ -30,7 +34,7 @@ function createCard(product: Product): HTMLElement {
   button.type = 'button';
   button.textContent = 'Add to cart';
   button.addEventListener('click', () => {
-    cart.push(product.price);
+    cart.push(product);
     showCart();
   });
 
@@ -38,8 +42,8 @@ function createCard(product: Product): HTMLElement {
   return card;
 }
 
-function getTotal(prices: number[]): number {
-  return prices.reduce((total, price) => total + price, 0);
+function getTotal(products: Product[]): number {
+  return products.reduce((total, product) => total + product.price, 0);
 }
 
 function showCart(): void {
@@ -47,7 +51,7 @@ function showCart(): void {
   cartTotal.textContent = String(getTotal(cart));
 }
 
-function toProduct(raw: any): Product {
+function toProduct(raw: RawProduct): Product {
   const price = Number(raw.price);
   if (Number.isNaN(price)) {
     throw new Error(`Product ${raw.id} has a wrong price: ${raw.price}`);
@@ -61,7 +65,7 @@ async function loadJson<T>(url: string): Promise<T> {
 }
 
 async function showProducts(): Promise<void> {
-  const rawProducts = await loadJson<unknown[]>('products.json');
+  const rawProducts = await loadJson<RawProduct[]>('products.json');
   const products = rawProducts.map(toProduct);
   grid.append(...products.map(createCard));
 }
