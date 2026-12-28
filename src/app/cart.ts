@@ -1,4 +1,4 @@
-import { computed, Service, signal } from '@angular/core';
+import { computed, effect, Service, signal } from '@angular/core';
 import { Product } from './product';
 
 export interface CartLine {
@@ -15,6 +15,11 @@ export class Cart {
   readonly total = computed(() =>
     this.lines().reduce((sum, line) => sum + line.product.price * line.quantity, 0),
   );
+
+  constructor() {
+    // An effect talks to the world outside of our signals.
+    effect(() => console.log('Cart total:', this.total()));
+  }
 
   add(product: Product, quantity = 1): void {
     const line = this.lines().find((item) => item.product.id === product.id);
