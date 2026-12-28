@@ -1,4 +1,4 @@
-import { computed, Service, signal } from '@angular/core';
+import { computed, effect, Service, signal } from '@angular/core';
 import { Product } from './product';
 
 export interface CartLine {
@@ -12,9 +12,14 @@ export class Cart {
   readonly message = signal('');
 
   readonly count = computed(() => this.lines().reduce((sum, line) => sum + line.quantity, 0));
-  readonly total = computed(() =>
-    this.lines().reduce((sum, line) => sum + line.product.price * line.quantity, 0),
-  );
+  readonly total = signal(0);
+
+  constructor() {
+    effect(() => {
+      const total = this.lines().reduce((sum, line) => sum + line.product.price * line.quantity, 0);
+      this.total.set(total);
+    });
+  }
 
   add(product: Product, quantity = 1): void {
     const line = this.lines().find((item) => item.product.id === product.id);
