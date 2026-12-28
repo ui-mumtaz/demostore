@@ -12,3 +12,9 @@ nav a.active {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+
+.cart-message {
+  min-height: 1.5em;
+  margin: 1rem 1.5rem 0;
+  font-weight: 600;
+}

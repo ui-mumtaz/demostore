@@ -1,11 +1,41 @@
-import { Service, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 import { Product } from './product';
+
+export interface CartLine {
+  product: Product;
+  quantity: number;
+}
 
 @Service()
 export class Cart {
-  readonly items = signal<Product[]>([]);
+  readonly lines = signal<CartLine[]>([]);
+  readonly message = signal('');
 
-  add(product: Product): void {
-    this.items.update((items) => [...items, product]);
+  readonly count = computed(() => this.lines().reduce((sum, line) => sum + line.quantity, 0));
+  readonly total = computed(() =>
+    this.lines().reduce((sum, line) => sum + line.product.price * line.quantity, 0),
+  );
+
+  add(product: Product, quantity = 1): void {
+    const line = this.lines().find((item) => item.product.id === product.id);
+    if (line) {
+      this.setQuantity(product.id, line.quantity + quantity);
+    } else {
+      this.lines.update((lines) => [...lines, { product, quantity }]);
+    }
+    this.message.set(`${product.name} added. Your total is now $${this.total().toFixed(2)}.`);
+  }
+
+  setQuantity(productId: number, quantity: number): void {
+    this.lines.update((lines) =>
+      lines
+        .map((line) => (line.product.id === productId ? { ...line, quantity } : line))
+        .filter((line) => line.quantity > 0),
+    );
+  }
+
+  clear(): void {
+    this.lines.set([]);
+    this.message.set('');
   }
 }

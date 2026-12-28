@@ -1,13 +1,17 @@
 <section class="page">
   <h2>Your cart</h2>
   <ul class="lines">
-    @for (item of cart.items(); track $index) {
-      <li>{{ item.name }}: {{ item.price | currency }}</li>
+    @for (line of cart.lines(); track line.product.id) {
+      <li>
+        {{ line.quantity }} x {{ line.product.name }}:
+        {{ line.product.price * line.quantity | currency }}
+      </li>
     } @empty {
       <li>Your cart is empty. <a routerLink="/">Find a product</a></li>
     }
   </ul>
-  @if (cart.items().length > 0) {
+  @if (cart.count() > 0) {
+    <p class="price">Total: {{ cart.total() | currency }}</p>
     <a routerLink="/checkout">Go to checkout</a>
   }
 </section>

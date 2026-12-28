@@ -5,9 +5,11 @@
       Products
     </a>
     <a routerLink="/orders" routerLinkActive="active">Orders</a>
-    <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.items().length }})</a>
+    <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.count() }})</a>
   </nav>
 </header>
+
+<p class="cart-message" role="status">{{ cart.message() }}</p>
 
 <main>
   <router-outlet />

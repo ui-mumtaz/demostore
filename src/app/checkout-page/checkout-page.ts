@@ -59,7 +59,7 @@ export class CheckoutPage {
           try {
             const order = await this.orders.place(this.createRequest(), this.orderKey);
             this.placedOrder.set(order);
-            this.cart.items.set([]);
+            this.cart.clear();
           } catch {
             this.sendFailed.set(true);
           }
@@ -77,7 +77,7 @@ export class CheckoutPage {
       customer: name,
       address,
       phones: phones.map((phone) => phone.number),
-      total: this.cart.items().reduce((total, item) => total + item.price, 0),
+      total: this.cart.total(),
     };
   }
 
