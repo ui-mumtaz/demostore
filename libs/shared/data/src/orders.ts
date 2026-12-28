@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
-import { Order, OrderRequest, OrderStatus } from './order';
+import { Order, OrderRequest, OrderStatus } from '@demostore/models';
 
 @Service()
 export class Orders {

@@ -20,7 +20,7 @@
             "input": "apps/store/public"
           }
         ],
-        "styles": ["apps/store/src/styles.css"]
+        "styles": ["libs/shared/ui/src/styles.css", "apps/store/src/styles.css"]
       },
       "configurations": {
         "production": {

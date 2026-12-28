@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, filter, map, Subject } from 'rxjs';
 import { Cart } from '../cart';
-import { Catalog } from '../catalog';
+import { Catalog } from '@demostore/data';
 import { ProductCard } from '../product-card/product-card';
 
 @Component({

@@ -1,5 +1,5 @@
 import { createFeature, createReducer, on } from '@ngrx/store';
-import { Order } from '../../order';
+import { Order } from '@demostore/models';
 import { OrdersApiActions, OrdersPageActions } from './orders-actions';
 
 interface OrdersState {

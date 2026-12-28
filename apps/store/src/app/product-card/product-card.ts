@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Product } from '../product';
+import { Product } from '@demostore/models';
 
 @Component({
   imports: [CurrencyPipe, RouterLink],

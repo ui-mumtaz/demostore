@@ -10,8 +10,8 @@ import {
 } from '@angular/forms/signals';
 import { Cart } from '../cart';
 import { FieldErrors } from '../field-errors/field-errors';
-import { Order, OrderRequest } from '../order';
-import { Orders } from '../orders';
+import { Order, OrderRequest } from '@demostore/models';
+import { Orders } from '@demostore/data';
 
 @Component({
   imports: [FieldErrors, FormField, FormRoot],

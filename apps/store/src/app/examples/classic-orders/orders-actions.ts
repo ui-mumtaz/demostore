@@ -1,5 +1,5 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
-import { Order, OrderStatus } from '../../order';
+import { Order, OrderStatus } from '@demostore/models';
 
 export const OrdersPageActions = createActionGroup({
   source: 'Orders Page',

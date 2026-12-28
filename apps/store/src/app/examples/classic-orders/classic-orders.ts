@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { OrderStatus } from '../../order';
+import { OrderStatus } from '@demostore/models';
 import { OrdersPageActions } from './orders-actions';
 import { ordersFeature } from './orders-reducer';
 

@@ -1,7 +1,7 @@
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { firstValueFrom } from 'rxjs';
-import { Order, OrderStatus } from './order';
+import { Order, OrderStatus } from '@demostore/models';
 import { Orders } from './orders';
 
 interface OrdersState {

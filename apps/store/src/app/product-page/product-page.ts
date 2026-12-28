@@ -2,9 +2,9 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, inject, input, linkedSignal, numberAttribute } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cart } from '../cart';
-import { Catalog } from '../catalog';
+import { Catalog } from '@demostore/data';
 import { Wishlist } from '../wishlist';
-import { QuantityStepper } from '../quantity-stepper/quantity-stepper';
+import { QuantityStepper } from '@demostore/ui';
 
 @Component({
   imports: [CurrencyPipe, QuantityStepper, RouterLink],

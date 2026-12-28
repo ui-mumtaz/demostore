@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } fro
 
 // The template calls countCheck(), so we see every check of this component.
 @Component({
+  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection -- only for this test
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-eager-box',
   template: `<p>Eager, checked: <b #counter>0</b></p>

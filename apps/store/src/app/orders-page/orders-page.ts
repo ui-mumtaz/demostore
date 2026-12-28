@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Auth } from '../auth';
-import { OrdersStore } from '../orders-store';
+import { OrdersStore } from '@demostore/data';
 
 @Component({
   imports: [CurrencyPipe],

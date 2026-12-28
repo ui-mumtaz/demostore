@@ -1,5 +1,5 @@
 import { computed, effect, Service, signal } from '@angular/core';
-import { Product } from './product';
+import { Product } from '@demostore/models';
 import { readStorage, writeStorage } from './storage';
 
 const STORAGE_KEY = 'demostore-wishlist';

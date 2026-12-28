@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { Service } from '@angular/core';
-import { Product } from './product';
+import { Product } from '@demostore/models';
 
 @Service()
 export class Catalog {

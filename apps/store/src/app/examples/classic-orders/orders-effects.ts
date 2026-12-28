@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, concatMap, map, of, switchMap } from 'rxjs';
-import { Orders } from '../../orders';
+import { Orders } from '@demostore/data';
 import { OrdersApiActions, OrdersPageActions } from './orders-actions';
 
 export const loadOrders = createEffect(
