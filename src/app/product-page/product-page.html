@@ -6,7 +6,11 @@
     <img [src]="item.image" [alt]="item.name" width="320" height="200" />
     <p class="price">{{ item.price | currency }}</p>
     <button type="button" class="main-button" (click)="cart.add(item)">Add to cart</button>
-  } @else {
+  } @else if (product.isLoading()) {
+    <p role="status">Loading the product...</p>
+  } @else if (product.statusCode() === 404) {
     <h2>We do not have this product.</h2>
+  } @else {
+    <p role="alert">We cannot show this product right now.</p>
   }
 </section>

@@ -3,8 +3,21 @@
   <input #box id="search" type="search" autocomplete="off" (input)="terms.next(box.value)" />
 </div>
 
-<div class="grid">
-  @for (product of products.value(); track product.id) {
-    <app-product-card [product]="product" (add)="cart.add($event)" />
-  }
-</div>
+@if (products.error()) {
+  <div class="state" role="alert">
+    <p>We cannot show the products right now.</p>
+  </div>
+} @else if (products.isLoading()) {
+  <p class="state" role="status">Loading products...</p>
+} @else if (products.hasValue()) {
+  <div class="grid">
+    @for (product of products.value(); track product.id) {
+      <app-product-card [product]="product" (add)="cart.add($event)" />
+    } @empty {
+      <div>
+        <p role="status">No products found.</p>
+        <button type="button" class="main-button" (click)="clearSearch(box)">Clear search</button>
+      </div>
+    }
+  </div>
+}
