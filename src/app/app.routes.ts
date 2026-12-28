@@ -1,10 +1,16 @@
 import { Routes } from '@angular/router';
-import { CartPage } from './cart-page/cart-page';
 import { ProductList } from './product-list/product-list';
-import { ProductPage } from './product-page/product-page';
 
 export const routes: Routes = [
   { path: '', component: ProductList, title: 'DemoStore' },
-  { path: 'products/:id', component: ProductPage, title: 'Product | DemoStore' },
-  { path: 'cart', component: CartPage, title: 'Cart | DemoStore' },
+  {
+    path: 'products/:id',
+    loadComponent: () => import('./product-page/product-page').then((file) => file.ProductPage),
+    title: 'Product | DemoStore',
+  },
+  {
+    path: 'cart',
+    loadComponent: () => import('./cart-page/cart-page').then((file) => file.CartPage),
+    title: 'Cart | DemoStore',
+  },
 ];
