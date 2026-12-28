@@ -1,3 +1,5 @@
+export type OrderStatus = 'new' | 'packed' | 'sent';
+
 export interface OrderRequest {
   customer: string;
   address: string;
@@ -7,4 +9,5 @@ export interface OrderRequest {
 
 export interface Order extends OrderRequest {
   id: number;
+  status: OrderStatus;
 }

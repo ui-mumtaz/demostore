@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Auth } from '../auth';
-import { Orders } from '../orders';
+import { OrdersStore } from '../orders-store';
 
 @Component({
   imports: [CurrencyPipe],
@@ -10,5 +10,10 @@ import { Orders } from '../orders';
 })
 export class OrdersPage {
   protected readonly auth = inject(Auth);
-  protected readonly orders = inject(Orders);
+  protected readonly store = inject(OrdersStore);
+  protected readonly filters = ['all', 'new', 'packed', 'sent'] as const;
+
+  constructor() {
+    this.store.load();
+  }
 }

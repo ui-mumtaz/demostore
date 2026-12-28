@@ -25,7 +25,7 @@ export function createShopApi(products: Product[]) {
     if (existing) {
       return { status: 200, body: existing, delay: 200 };
     }
-    const created: Order = { ...order, id: orders.length + 1 };
+    const created: Order = { ...order, id: orders.length + 1, status: 'new' };
     orders.push(created);
     usedKeys.set(key, created);
     return { status: 201, body: created, delay: 800 };
@@ -50,6 +50,12 @@ export function createShopApi(products: Product[]) {
         return { status: 400, body: { message: 'The order key is missing' }, delay: 0 };
       }
       return placeOrder(request.body as OrderRequest, request.orderKey);
+    }
+    const orderId = request.path.match(/^\/api\/orders\/(\d+)$/)?.[1];
+    const order = orders.find((item) => item.id === Number(orderId));
+    if (request.method === 'PATCH' && order) {
+      order.status = (request.body as Pick<Order, 'status'>).status;
+      return { status: 200, body: order, delay: 200 };
     }
     const id = request.path.match(/^\/api\/products\/(\d+)$/)?.[1];
     const product = products.find((item) => item.id === Number(id));
