@@ -18,3 +18,9 @@
 .state {
   margin: 1.5rem;
 }
+
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
