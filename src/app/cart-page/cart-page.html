@@ -16,7 +16,7 @@
     }
   </ul>
   @if (cart.count() > 0) {
-    <button type="button" (click)="cart.lines.set([])">Remove everything</button>
+    <button type="button" (click)="cart.clear()">Remove everything</button>
     <p>
       <label for="code">Discount code</label>
       <input
