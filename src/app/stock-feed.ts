@@ -19,6 +19,6 @@ export class StockFeed {
   private receive(): void {
     const id = this.nextId++;
     const change = { id, text: `Ceramic Mug: ${25 - id} left` };
-    this.changes().push(change);
+    this.changes.update((changes) => [...changes, change]);
   }
 }
