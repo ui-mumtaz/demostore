@@ -1,3 +1,4 @@
+import { PopularChart } from '../popular-chart/popular-chart';
 import { NgOptimizedImage } from '@angular/common';
 import { Button } from '@demostore/ui';
 import { Component, inject } from '@angular/core';
@@ -8,7 +9,7 @@ import { Catalog } from '@demostore/data';
 import { ProductCard } from '../product-card/product-card';
 
 @Component({
-  imports: [NgOptimizedImage, Button, ProductCard],
+  imports: [PopularChart, NgOptimizedImage, Button, ProductCard],
   selector: 'app-product-list',
   styleUrl: './product-list.css',
   templateUrl: './product-list.html',

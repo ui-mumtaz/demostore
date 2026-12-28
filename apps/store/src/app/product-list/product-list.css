@@ -24,3 +24,12 @@
   width: 100%;
   height: auto;
 }
+
+.popular {
+  max-width: 900px;
+  padding: 1.5rem;
+}
+
+.chart-place {
+  height: 260px;
+}
