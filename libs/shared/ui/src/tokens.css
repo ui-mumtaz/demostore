@@ -1,0 +1,17 @@
+/* The design decisions of DemoStore. Every color and size has one name. */
+:root {
+  --color-text: #0f172a;
+  --color-text-soft: #475569;
+  --color-page: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-border: #64748b;
+  --color-brand: #6d28d9;
+  --color-brand-dark: #5b21b6;
+  --color-on-brand: #ffffff;
+  --color-danger: #b91c1c;
+  --color-focus: #06b6d4;
+  --space-1: 0.35rem;
+  --space-2: 0.65rem;
+  --space-3: 1.25rem;
+  --radius: 10px;
+}
