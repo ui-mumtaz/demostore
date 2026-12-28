@@ -1,8 +1,8 @@
 <main class="grid">
   <article class="card">
-    <img src="images/backpack.svg" alt="Canvas Backpack" />
-    <h2>Canvas Backpack</h2>
-    <p class="price">$49.00</p>
+    <img [src]="product.image" [alt]="product.name" />
+    <h2>{{ product.name }}</h2>
+    <p class="price">{{ product.price }}</p>
     <button type="button">Add to cart</button>
   </article>
 </main>
