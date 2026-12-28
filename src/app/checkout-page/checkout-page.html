@@ -3,8 +3,14 @@
   <form class="form" [formRoot]="checkout">
     <label>
       Full name
-      <input autocomplete="name" [formField]="checkout.name" />
+      <input
+        autocomplete="name"
+        [formField]="checkout.name"
+        [attr.aria-invalid]="checkout.name().touched() && checkout.name().invalid()"
+        aria-describedby="name-errors"
+      />
     </label>
+    <app-field-errors id="name-errors" [field]="checkout.name" />
 
     <fieldset>
       <legend>Delivery</legend>
@@ -14,13 +20,25 @@
 
     <label>
       Address
-      <input autocomplete="street-address" [formField]="checkout.address" />
+      <input
+        autocomplete="street-address"
+        [formField]="checkout.address"
+        [attr.aria-invalid]="checkout.address().touched() && checkout.address().invalid()"
+        aria-describedby="address-errors"
+      />
     </label>
+    <app-field-errors id="address-errors" [field]="checkout.address" />
 
     <label>
       Postcode
-      <input autocomplete="postal-code" [formField]="checkout.postcode" />
+      <input
+        autocomplete="postal-code"
+        [formField]="checkout.postcode"
+        [attr.aria-invalid]="checkout.postcode().touched() && checkout.postcode().invalid()"
+        aria-describedby="postcode-errors"
+      />
     </label>
+    <app-field-errors id="postcode-errors" [field]="checkout.postcode" />
 
     <button type="submit" class="main-button">Place order</button>
   </form>
