@@ -50,10 +50,9 @@ export class CheckoutPage {
     {
       submission: {
         action: async () => {
-          this.orders.place(this.createRequest()).then((order) => {
-            this.placedOrder.set(order);
-            this.cart.items.set([]);
-          });
+          const order = await this.orders.place(this.createRequest());
+          this.placedOrder.set(order);
+          this.cart.items.set([]);
         },
         onInvalid: (field) => {
           field().errorSummary()[0]?.fieldTree().focusBoundControl();
