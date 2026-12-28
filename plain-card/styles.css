@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #0f172a; background: #f1f5f9; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; color: white; background: #0b1437; }
+.top-bar h1, .top-bar p { margin: 0; }
+.card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; background: white; border-radius: 14px; box-shadow: 0 2px 10px rgb(15 23 42 / 10%); }
+.card img { width: 100%; border-radius: 10px; }
+.card h2 { margin: 0; font-size: 1.1rem; }
+.card .price { margin: 0; font-weight: 700; }
+.card button { margin-top: auto; padding: 0.65rem; font: inherit; font-weight: 600; color: white; background: #6d28d9; border: 0; border-radius: 10px; cursor: pointer; }
+.card button:focus-visible { outline: 3px solid #06b6d4; outline-offset: 2px; }
