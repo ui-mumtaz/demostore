@@ -1,4 +1,4 @@
-import type { Product } from './product';
+import type { Product } from '../src/app/product';
 
 export const PRODUCTS: Product[] = [
   { id: 1, name: 'Canvas Backpack', price: 49, image: 'images/backpack.svg', stock: 8 },

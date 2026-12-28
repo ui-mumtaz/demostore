@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "api": "node api/server.ts",
+    "api:slow": "node api/server.ts slow",
+    "api:broken": "node api/server.ts broken",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
