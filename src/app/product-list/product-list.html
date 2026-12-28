@@ -8,5 +8,12 @@
 <div class="grid">
   @for (product of products(); track product.id) {
     <app-product-card [product]="product" (add)="cart.add($event)" />
+  } @empty {
+    @if (loaded()) {
+      <div>
+        <p role="status">No products found.</p>
+        <button type="button" class="main-button" (click)="clearSearch(box)">Clear search</button>
+      </div>
+    }
   }
 </div>

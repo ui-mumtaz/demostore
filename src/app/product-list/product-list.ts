@@ -25,6 +25,7 @@ export class ProductList {
   protected readonly cart = inject(Cart);
   protected readonly terms = new Subject<string>();
   protected readonly products = signal<Product[]>([]);
+  protected readonly loaded = signal(false);
   protected readonly deliveryNote = signal('Checking delivery...');
 
   constructor() {
@@ -42,6 +43,15 @@ export class ProductList {
         switchMap((term) => this.catalog.search(term)),
         takeUntilDestroyed(),
       )
-      .subscribe((products) => this.products.set(products));
+      .subscribe((products) => {
+        this.products.set(products);
+        this.loaded.set(true);
+      });
+  }
+
+  protected clearSearch(box: HTMLInputElement): void {
+    box.value = '';
+    box.focus();
+    this.terms.next('');
   }
 }
