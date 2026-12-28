@@ -15,10 +15,13 @@ export const ordersFeature = createFeature({
     initialState,
     on(OrdersPageActions.opened, (state) => ({ ...state, failed: false })),
     on(OrdersApiActions.ordersLoaded, (state, { orders }) => ({ ...state, orders })),
-    on(OrdersApiActions.statusChanged, (state, { order }) => ({
-      ...state,
-      orders: state.orders.map((item) => (item.id === order.id ? order : item)),
-    })),
+    on(OrdersApiActions.statusChanged, (state, { order }) => {
+      const changed = state.orders.find((item) => item.id === order.id);
+      if (changed) {
+        changed.status = order.status;
+      }
+      return state;
+    }),
     on(OrdersApiActions.requestFailed, (state) => ({ ...state, failed: true })),
   ),
 });
