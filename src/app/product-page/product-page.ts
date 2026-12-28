@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject, input, numberAttribute, signal } from '@angular/core';
+import { Component, inject, input, linkedSignal, numberAttribute } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cart } from '../cart';
 import { Catalog } from '../catalog';
@@ -15,5 +15,5 @@ export class ProductPage {
 
   readonly id = input.required({ transform: numberAttribute });
   protected readonly product = inject(Catalog).find(this.id);
-  protected readonly quantity = signal(1);
+  protected readonly quantity = linkedSignal({ source: this.id, computation: () => 1 });
 }
