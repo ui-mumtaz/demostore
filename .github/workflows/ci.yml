@@ -23,6 +23,7 @@ jobs:
       - run: npx nx run-many -t lint
       - run: npx nx run-many -t test
       - run: npx nx run-many -t build
+      - run: npm run build:online
       - run: npx playwright test
       - name: Save the store as a preview
         uses: actions/upload-artifact@v7
