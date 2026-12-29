@@ -10,7 +10,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     {
       provide: IMAGE_LOADER,
-      useValue: ({ src, width }: ImageLoaderConfig) => `/images/${src}-${width ?? 1920}.webp`,
+      useValue: ({ src, width }: ImageLoaderConfig) => `images/${src}-${width ?? 1920}.webp`,
     },
 
     provideBrowserGlobalErrorListeners(),
