@@ -98,6 +98,16 @@ describe('ProductReviews', () => {
     api.expectNone(URL);
   });
 
+  it('shows the error when the customer leaves an empty field', async () => {
+    await load([]);
+
+    field('Your name').focus();
+    field('Your name').blur();
+    await fixture.whenStable();
+
+    expect(page.textContent).toContain('Please enter your name.');
+  });
+
   it('sends a review once, shows it and empties the form', async () => {
     await load([]);
     fillIn();
