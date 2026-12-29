@@ -21,6 +21,8 @@ describe('ProductList', () => {
     TestBed.tick();
   });
 
+  afterEach(() => vi.useRealTimers());
+
   it('shows the products from the server', async () => {
     api.expectOne('/api/products?q=').flush([MUG]);
     await fixture.whenStable();
@@ -41,5 +43,18 @@ describe('ProductList', () => {
     await fixture.whenStable();
 
     expect(page.textContent).toContain('Ceramic Mug');
+  });
+
+  it('searches after a short pause', async () => {
+    vi.useFakeTimers();
+    api.expectOne('/api/products?q=').flush([MUG]);
+    const box = page.querySelector<HTMLInputElement>('#search') as HTMLInputElement;
+
+    box.value = 'mug';
+    box.dispatchEvent(new Event('input'));
+    await vi.advanceTimersByTimeAsync(300);
+    TestBed.tick();
+
+    api.expectOne('/api/products?q=mug').flush([MUG]);
   });
 });
