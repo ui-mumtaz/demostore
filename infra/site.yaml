@@ -45,6 +45,24 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
+  PageRoutes:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${AWS::StackName}-page-routes'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Page addresses get index.html
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var lastPart = request.uri.split('/').pop();
+          if (!lastPart.includes('.')) {
+            request.uri = '/index.html';
+          }
+          return request;
+        }
+
   Site:
     Type: AWS::CloudFront::Distribution
     Properties:
@@ -63,6 +81,8 @@ Resources:
           Compress: true
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # CachingOptimized
           ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03 # SecurityHeadersPolicy
+          FunctionAssociations:
+            - { EventType: viewer-request, FunctionARN: !GetAtt PageRoutes.FunctionARN }
 
   SiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
