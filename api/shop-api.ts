@@ -1,5 +1,5 @@
 import type { Order, OrderRequest } from '@demostore/models';
-import type { Product } from '@demostore/models';
+import type { Product, Review, ReviewRequest } from '@demostore/models';
 
 export interface ApiRequest {
   method: string;
@@ -19,6 +19,20 @@ export interface ApiResponse {
 export function createShopApi(products: Product[]) {
   const orders: Order[] = [];
   const usedKeys = new Map<string, Order>();
+  const reviews: Review[] = [];
+
+  function addReview(productId: number, review: Partial<ReviewRequest> | undefined): ApiResponse {
+    const name = typeof review?.name === 'string' ? review.name.trim() : '';
+    const text = typeof review?.text === 'string' ? review.text.trim() : '';
+    const stars = Number(review?.stars);
+    if (!name || !text || !Number.isInteger(stars) || stars < 1 || stars > 5) {
+      const message = 'A review needs a name, a text and 1 to 5 stars';
+      return { status: 400, body: { message }, delay: 0 };
+    }
+    const created: Review = { id: reviews.length + 1, productId, name, stars, text };
+    reviews.push(created);
+    return { status: 201, body: created, delay: 500 };
+  }
 
   function placeOrder(order: OrderRequest, key: string): ApiResponse {
     const existing = usedKeys.get(key);
@@ -56,6 +70,17 @@ export function createShopApi(products: Product[]) {
     if (request.method === 'PATCH' && order) {
       order.status = (request.body as Pick<Order, 'status'>).status;
       return { status: 200, body: order, delay: 200 };
+    }
+    const reviewsOf = request.path.match(/^\/api\/products\/(\d+)\/reviews$/)?.[1];
+    if (reviewsOf && products.some((item) => item.id === Number(reviewsOf))) {
+      const productId = Number(reviewsOf);
+      if (request.method === 'GET') {
+        const found = reviews.filter((review) => review.productId === productId);
+        return { status: 200, body: found, delay: 200 };
+      }
+      if (request.method === 'POST') {
+        return addReview(productId, request.body as Partial<ReviewRequest> | undefined);
+      }
     }
     const id = request.path.match(/^\/api\/products\/(\d+)$/)?.[1];
     const product = products.find((item) => item.id === Number(id));

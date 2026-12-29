@@ -1,0 +1,49 @@
+<h3>Reviews</h3>
+@if (reviews.hasValue()) {
+  @for (review of reviews.value(); track review.id) {
+    <app-card>
+      <strong>{{ review.name }}</strong>
+      <span>{{ review.stars }} out of 5 stars</span>
+      <span class="text">{{ review.text }}</span>
+    </app-card>
+  } @empty {
+    <p>No reviews yet. Be the first to write one.</p>
+  }
+} @else if (reviews.isLoading()) {
+  <p role="status">Loading the reviews...</p>
+} @else {
+  <div role="alert">
+    <p>We cannot show the reviews right now.</p>
+    <button appButton variant="secondary" type="button" (click)="reviews.reload()">
+      Try again
+    </button>
+  </div>
+}
+
+<h3>Write a review</h3>
+<form class="form" [formRoot]="reviewForm">
+  <app-text-field label="Your name" [formField]="reviewForm.name" [error]="firstError('name')" />
+
+  <fieldset aria-describedby="stars-errors">
+    <legend>Stars</legend>
+    @for (stars of starChoices; track stars) {
+      <label>
+        <input type="radio" value="{{ stars }}" [formField]="reviewForm.stars" />
+        {{ stars }} {{ stars === 1 ? 'star' : 'stars' }}
+      </label>
+    }
+  </fieldset>
+  <app-field-errors id="stars-errors" [field]="reviewForm.stars" />
+
+  <app-text-field label="Your review" [formField]="reviewForm.text" [error]="firstError('text')" />
+
+  @if (saveFailed()) {
+    <p class="field-error" role="alert">We could not save your review. Please try again.</p>
+  }
+  @if (saved()) {
+    <p role="status">Thank you for your review.</p>
+  }
+  <button appButton type="submit" [disabled]="reviewForm().submitting()">
+    {{ reviewForm().submitting() ? 'Sending your review...' : 'Send review' }}
+  </button>
+</form>
