@@ -7,6 +7,7 @@ export interface CartLine {
   quantity: number;
 }
 
+const DISCOUNTS: Record<string, number> = { save10: 0.1 };
 const STORAGE_KEY = 'demostore-cart';
 
 function isCart(data: unknown): data is CartLine[] {
@@ -32,9 +33,10 @@ export class Cart {
   readonly subtotal = computed(() =>
     this.lines().reduce((sum, line) => sum + line.product.price * line.quantity, 0),
   );
-  readonly discount = computed(() =>
-    this.discountCode().trim().toUpperCase() === 'SAVE10' ? this.subtotal() * 0.1 : 0,
-  );
+  readonly discount = computed(() => {
+    const code = this.discountCode().trim().toUpperCase();
+    return this.subtotal() * (DISCOUNTS[code] ?? 0);
+  });
   readonly total = computed(() => this.subtotal() - this.discount());
 
   constructor() {
