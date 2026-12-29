@@ -5,6 +5,5 @@ test('the search shows only the mug', async ({ page }) => {
   await expect(page.getByRole('article')).toHaveCount(6);
 
   await page.getByLabel('Search products').fill('mug');
-  await page.waitForTimeout(520);
-  expect(await page.getByRole('article').count()).toBe(1);
+  await expect(page.getByRole('article')).toHaveCount(1);
 });
