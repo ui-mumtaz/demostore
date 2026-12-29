@@ -2,6 +2,12 @@
   display: grid;
 }
 
+.out-of-stock {
+  margin: 0;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
 img {
   height: auto;
 }
