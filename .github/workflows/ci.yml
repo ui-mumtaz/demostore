@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx nx run-many -t lint
+      - run: npx nx run-many -t test
+      - run: npx nx run-many -t build
+      - run: npx playwright test
+      - name: Save the store as a preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-preview
+          path: dist/apps/store/browser
+          retention-days: 7
