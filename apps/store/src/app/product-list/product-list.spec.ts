@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { FakeEventSource } from '../testing/fake-event-source';
 import { MUG } from '../testing/products';
 import { ProductList } from './product-list';
 
@@ -11,6 +12,7 @@ describe('ProductList', () => {
   let page: HTMLElement;
 
   beforeEach(() => {
+    vi.stubGlobal('EventSource', FakeEventSource);
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
       deferBlockBehavior: DeferBlockBehavior.Manual,
@@ -21,7 +23,10 @@ describe('ProductList', () => {
     TestBed.tick();
   });
 
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
 
   it('shows the products from the server', async () => {
     api.expectOne('/api/products?q=').flush([MUG]);
