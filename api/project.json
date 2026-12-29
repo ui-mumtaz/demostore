@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/nx/schemas/project-schema.json",
   "name": "demostore-api",
-  "projectType": "application",
+  "projectType": "library",
   "sourceRoot": "api",
   "tags": ["scope:shared"]
 }

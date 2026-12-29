@@ -4,6 +4,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { customerInterceptor, errorInterceptor } from './interceptors';
+import { demoApi } from './online/demo-api';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -13,7 +14,7 @@ export const appConfig: ApplicationConfig = {
     },
 
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withInterceptors([customerInterceptor, errorInterceptor])),
+    provideHttpClient(withInterceptors([customerInterceptor, errorInterceptor, ...demoApi])),
     provideRouter(routes, withComponentInputBinding()),
   ],
 };

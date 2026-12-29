@@ -42,6 +42,27 @@
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true
+        },
+        "online": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "350kB",
+              "maximumError": "400kB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kB",
+              "maximumError": "8kB"
+            }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/store/src/app/online/demo-api.ts",
+              "with": "apps/store/src/app/online/demo-api.online.ts"
+            }
+          ]
         }
       }
     },

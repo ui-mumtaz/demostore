@@ -14,6 +14,8 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
+      "@demostore/demo-api": ["./api/shop-api.ts"],
+      "@demostore/demo-products": ["./api/products.ts"],
       "@demostore/models": ["./libs/shared/models/src/index.ts"],
       "@demostore/data": ["./libs/shared/data/src/index.ts"],
       "@demostore/ui": ["./libs/shared/ui/src/index.ts"],
