@@ -1,4 +1,4 @@
-import { Component, input, model } from '@angular/core';
+import { Component, ElementRef, input, model, viewChild } from '@angular/core';
 
 let nextId = 1;
 
@@ -49,4 +49,10 @@ export class TextField {
   readonly error = input('');
   readonly value = model('');
   protected readonly id = `text-field-${nextId++}`;
+  private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
+
+  /** Signal Forms calls this to move the cursor to an invalid field. */
+  focus(options?: FocusOptions): void {
+    this.box().nativeElement.focus(options);
+  }
 }

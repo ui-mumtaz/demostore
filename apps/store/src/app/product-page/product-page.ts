@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { Cart } from '../cart';
 import { Catalog } from '@demostore/data';
 import { Wishlist } from '../wishlist';
+import { ProductReviews } from '../product-reviews/product-reviews';
 import { Button, QuantityStepper, Price } from '@demostore/ui';
 
 @Component({
-  imports: [Button, Price, QuantityStepper, RouterLink],
+  imports: [Button, Price, ProductReviews, QuantityStepper, RouterLink],
   selector: 'app-product-page',
   templateUrl: './product-page.html',
 })

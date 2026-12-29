@@ -20,6 +20,7 @@
       Your wishlist has {{ wishlist.count() }} products.
     </p>
     <p><a [routerLink]="['/products', item.id + 1]">Next product</a></p>
+    <app-product-reviews [productId]="item.id" />
   } @else if (product.isLoading()) {
     <p role="status">Loading the product...</p>
   } @else if (product.statusCode() === 404) {
