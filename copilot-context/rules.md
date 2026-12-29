@@ -9,3 +9,5 @@
 - A button that saves something works only once per click and shows an error when saving fails.
 - Every field has a label. Everything works with the keyboard.
 - Do not add packages. Ask first.
+- Try every form with the keyboard only: leave a field empty, send it, and look where the cursor is.
+- Long texts use `app-text-field` with `[lines]="4"`.

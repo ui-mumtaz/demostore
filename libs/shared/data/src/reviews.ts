@@ -11,7 +11,10 @@ export class Reviews {
     return httpResource<Review[]>(() => `/api/products/${productId()}/reviews`);
   }
 
-  add(productId: number, review: ReviewRequest): Promise<Review> {
-    return firstValueFrom(this.http.post<Review>(`/api/products/${productId}/reviews`, review));
+  add(productId: number, review: ReviewRequest, key: string): Promise<Review> {
+    const headers = { 'Idempotency-Key': key };
+    return firstValueFrom(
+      this.http.post<Review>(`/api/products/${productId}/reviews`, review, { headers }),
+    );
   }
 }

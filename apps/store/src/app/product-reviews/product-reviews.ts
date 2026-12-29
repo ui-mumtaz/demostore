@@ -19,6 +19,7 @@ export class ProductReviews {
   readonly productId = input.required<number>();
   protected readonly reviews = this.api.list(this.productId);
   protected readonly starChoices = [1, 2, 3, 4, 5];
+  private reviewKey = crypto.randomUUID();
   protected readonly saved = signal(false);
   protected readonly saveFailed = signal(false);
 
@@ -43,11 +44,12 @@ export class ProductReviews {
           this.saveFailed.set(false);
           const { name, stars, text } = this.model();
           try {
-            const review = await this.api.add(this.productId(), {
-              name,
-              stars: Number(stars),
-              text,
-            });
+            const review = await this.api.add(
+              this.productId(),
+              { name, stars: Number(stars), text },
+              this.reviewKey,
+            );
+            this.reviewKey = crypto.randomUUID();
             this.show(review);
             this.reviewForm().reset(EMPTY);
             this.saved.set(true);
