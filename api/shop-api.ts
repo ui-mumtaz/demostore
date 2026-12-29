@@ -20,8 +20,17 @@ export function createShopApi(products: Product[]) {
   const orders: Order[] = [];
   const usedKeys = new Map<string, Order>();
   const reviews: Review[] = [];
+  const usedReviewKeys = new Map<string, Review>();
 
-  function addReview(productId: number, review: Partial<ReviewRequest> | undefined): ApiResponse {
+  function addReview(
+    productId: number,
+    review: Partial<ReviewRequest> | undefined,
+    key?: string,
+  ): ApiResponse {
+    const existing = key && usedReviewKeys.get(key);
+    if (existing) {
+      return { status: 200, body: existing, delay: 200 };
+    }
     const name = typeof review?.name === 'string' ? review.name.trim() : '';
     const text = typeof review?.text === 'string' ? review.text.trim() : '';
     const stars = Number(review?.stars);
@@ -31,6 +40,9 @@ export function createShopApi(products: Product[]) {
     }
     const created: Review = { id: reviews.length + 1, productId, name, stars, text };
     reviews.push(created);
+    if (key) {
+      usedReviewKeys.set(key, created);
+    }
     return { status: 201, body: created, delay: 500 };
   }
 
@@ -79,7 +91,11 @@ export function createShopApi(products: Product[]) {
         return { status: 200, body: found, delay: 200 };
       }
       if (request.method === 'POST') {
-        return addReview(productId, request.body as Partial<ReviewRequest> | undefined);
+        return addReview(
+          productId,
+          request.body as Partial<ReviewRequest> | undefined,
+          request.orderKey,
+        );
       }
     }
     const id = request.path.match(/^\/api\/products\/(\d+)$/)?.[1];

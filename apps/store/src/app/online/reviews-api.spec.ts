@@ -36,6 +36,17 @@ describe('the reviews of the fake API', () => {
     },
   );
 
+  it('stores a review only once when the same one is sent again', () => {
+    const handle = createShopApi([MUG]);
+    const path = '/api/products/2/reviews';
+    const query = new URLSearchParams();
+
+    handle({ method: 'POST', path, body: review, query, orderKey: 'a' });
+    handle({ method: 'POST', path, body: review, query, orderKey: 'a' });
+
+    expect(handle({ method: 'GET', path, query }).body).toHaveLength(1);
+  });
+
   it('knows no reviews of a product that does not exist', () => {
     const handle = createShopApi([MUG]);
 

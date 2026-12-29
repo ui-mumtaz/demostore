@@ -35,7 +35,12 @@
   </fieldset>
   <app-field-errors id="stars-errors" [field]="reviewForm.stars" />
 
-  <app-text-field label="Your review" [formField]="reviewForm.text" [error]="firstError('text')" />
+  <app-text-field
+    label="Your review"
+    [lines]="4"
+    [formField]="reviewForm.text"
+    [error]="firstError('text')"
+  />
 
   @if (saveFailed()) {
     <p class="field-error" role="alert">We could not save your review. Please try again.</p>
@@ -43,7 +48,7 @@
   @if (saved()) {
     <p role="status">Thank you for your review.</p>
   }
-  <button appButton type="submit" [disabled]="reviewForm().submitting()">
+  <button appButton type="submit">
     {{ reviewForm().submitting() ? 'Sending your review...' : 'Send review' }}
   </button>
 </form>
