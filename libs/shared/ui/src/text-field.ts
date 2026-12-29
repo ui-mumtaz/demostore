@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, model, viewChild } from '@angular/core';
+import { Component, ElementRef, input, model, output, viewChild } from '@angular/core';
 
 let nextId = 1;
 
@@ -38,6 +38,7 @@ let nextId = 1;
       [attr.aria-invalid]="error() ? true : null"
       [attr.aria-describedby]="error() ? id + '-error' : null"
       (input)="value.set(box.value)"
+      (blur)="touch.emit()"
     />
     @if (error()) {
       <p [id]="id + '-error'">{{ error() }}</p>
@@ -48,6 +49,7 @@ export class TextField {
   readonly label = input.required<string>();
   readonly error = input('');
   readonly value = model('');
+  readonly touch = output<void>();
   protected readonly id = `text-field-${nextId++}`;
   private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
 
