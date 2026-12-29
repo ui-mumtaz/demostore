@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,3 +30,34 @@ jobs:
           name: store-preview
           path: dist/apps/store/browser
           retention-days: 7
+
+  deploy:
+    needs: check
+    # Runs only on main, and only when an AWS account is connected.
+    if: github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:online
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Upload the files, index.html last
+        run: |
+          aws s3 sync dist/apps/store/browser "s3://$BUCKET" --exclude index.html --cache-control "public,max-age=31536000,immutable" --exclude "images/*"
+          aws s3 sync dist/apps/store/browser/images "s3://$BUCKET/images" --cache-control "public,max-age=3600"
+          aws s3 cp dist/apps/store/browser/index.html "s3://$BUCKET/index.html" --cache-control "no-cache"
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/index.html"
+        env:
+          BUCKET: ${{ vars.AWS_BUCKET }}
+          DISTRIBUTION: ${{ vars.AWS_DISTRIBUTION }}
