@@ -16,7 +16,7 @@ export interface ApiResponse {
 }
 
 // All rules of our fake shop server. It knows nothing about the network.
-export function createShopApi(products: Product[]) {
+export function createShopApi(products: Product[], onStockChange?: (product: Product) => void) {
   const orders: Order[] = [];
   const usedKeys = new Map<string, Order>();
   const reviews: Review[] = [];
@@ -102,6 +102,7 @@ export function createShopApi(products: Product[]) {
     const product = products.find((item) => item.id === Number(id));
     if (request.method === 'PATCH' && product) {
       product.stock = (request.body as Pick<Product, 'stock'>).stock;
+      onStockChange?.(product);
     }
     if (product) {
       return { status: 200, body: product, delay: 200 };
