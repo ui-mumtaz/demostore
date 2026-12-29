@@ -1,11 +1,10 @@
-import { Component, computed, inject, input, output } from '@angular/core';
-import { LiveStock } from '@demostore/data';
-import { Button, Card, Price, StockBadge } from '@demostore/ui';
+import { Button, Card, Price } from '@demostore/ui';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Product } from '@demostore/models';
 
 @Component({
-  imports: [Button, Card, Price, RouterLink, StockBadge],
+  imports: [Button, Card, Price, RouterLink],
   selector: 'app-product-card',
   styleUrl: './product-card.css',
   templateUrl: './product-card.html',
@@ -13,6 +12,4 @@ import { Product } from '@demostore/models';
 export class ProductCard {
   readonly product = input.required<Product>();
   readonly add = output<Product>();
-  private readonly liveStock = inject(LiveStock);
-  protected readonly stock = computed(() => this.liveStock.of(this.product()));
 }

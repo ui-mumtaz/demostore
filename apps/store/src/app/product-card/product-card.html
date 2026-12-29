@@ -4,8 +4,8 @@
     <a [routerLink]="['/products', product().id]">{{ product().name }}</a>
   </h2>
   <p class="price"><app-price [amount]="product().price" /></p>
-  <app-stock-badge [stock]="stock()" />
-  <button appButton type="button" [disabled]="stock() === 0" (click)="add.emit(product())">
-    Add to cart
-  </button>
+  @if (product().stock === 0) {
+    <p class="out-of-stock">Out of stock</p>
+  }
+  <button appButton type="button" (click)="add.emit(product())">Add to cart</button>
 </app-card>

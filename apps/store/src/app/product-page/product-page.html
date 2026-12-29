@@ -5,11 +5,8 @@
     <h2>{{ item.name }}</h2>
     <img [src]="item.image" [alt]="item.name" width="320" height="200" />
     <p class="price"><app-price [amount]="item.price" /></p>
-    <p><app-stock-badge [stock]="stock()" /></p>
     <p><app-quantity-stepper [name]="item.name" [min]="1" [(quantity)]="quantity" /></p>
-    <button appButton type="button" [disabled]="stock() === 0" (click)="cart.add(item, quantity())">
-      Add to cart
-    </button>
+    <button appButton type="button" (click)="cart.add(item, quantity())">Add to cart</button>
     <p>
       <button
         appButton
