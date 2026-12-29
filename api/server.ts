@@ -1,14 +1,29 @@
 // The local API of DemoStore. Start it with: npm run api
-import { createServer } from 'node:http';
+import { createServer, type ServerResponse } from 'node:http';
 import { PRODUCTS } from './products.ts';
 import { createShopApi } from './shop-api.ts';
 
 const port = Number(process.env['PORT'] ?? 4510);
 const mode = process.argv[2] ?? 'normal'; // normal, slow or broken
-const handle = createShopApi(PRODUCTS);
+const listeners = new Set<ServerResponse>();
+const handle = createShopApi(PRODUCTS, ({ id, stock }) => {
+  listeners.forEach((listener) => listener.write(`data: ${JSON.stringify({ [id]: stock })}\n\n`));
+});
+
+// The connection stays open. First all numbers, then every change.
+function listen(response: ServerResponse): void {
+  const all = Object.fromEntries(PRODUCTS.map(({ id, stock }) => [id, stock]));
+  response.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
+  response.write(`data: ${JSON.stringify(all)}\n\n`);
+  listeners.add(response);
+  response.on('close', () => listeners.delete(response));
+}
 
 createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
+  if (url.pathname === '/api/stock-changes' && mode !== 'broken') {
+    return listen(response);
+  }
   const text = (await request.toArray()).join('');
   const answer =
     mode === 'broken'
