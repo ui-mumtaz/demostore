@@ -13,7 +13,8 @@
     "admin": "nx serve admin",
     "examples": "nx serve examples",
     "storybook": "storybook dev -p 6006 -c libs/shared/ui/.storybook",
-    "build-storybook": "storybook build -c libs/shared/ui/.storybook -o dist/storybook"
+    "build-storybook": "storybook build -c libs/shared/ui/.storybook -o dist/storybook",
+    "e2e": "playwright test"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -44,6 +45,7 @@
     "@nx/js": "24.2.1",
     "@nx/web": "24.2.1",
     "@nx/workspace": "24.2.1",
+    "@playwright/test": "1.66.1",
     "@schematics/angular": "^22.3.2",
     "@storybook/addon-a11y": "11.1.2",
     "@storybook/angular-vite": "11.1.2",
