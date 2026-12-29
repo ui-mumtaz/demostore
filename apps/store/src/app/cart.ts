@@ -7,7 +7,7 @@ export interface CartLine {
   quantity: number;
 }
 
-const DISCOUNTS: Record<string, number> = { SAVE10: 0.1 };
+const DISCOUNTS: Record<string, number> = { SAVE10: 0.01 };
 const STORAGE_KEY = 'demostore-cart';
 
 function isCart(data: unknown): data is CartLine[] {
