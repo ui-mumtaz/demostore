@@ -41,4 +41,17 @@ describe('Cart', () => {
 
     expect(cart.total()).toBe(50);
   });
+
+  it('starts empty and costs nothing', () => {
+    expect(cart.count()).toBe(0);
+    expect(cart.total()).toBe(0);
+  });
+
+  it('removes a line when the quantity is zero', () => {
+    cart.add(MUG);
+
+    cart.setQuantity(MUG.id, 0);
+
+    expect(cart.lines()).toEqual([]);
+  });
 });
