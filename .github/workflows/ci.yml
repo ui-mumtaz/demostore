@@ -29,3 +29,28 @@ jobs:
           name: store-preview
           path: dist/apps/store/browser
           retention-days: 7
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:online -- --base-href=/demostore/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/apps/store/browser
+      - id: deploy
+        uses: actions/deploy-pages@v5
