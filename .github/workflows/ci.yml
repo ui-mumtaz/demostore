@@ -49,6 +49,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:online -- --base-href=/demostore/
+      # GitHub Pages sends 404.html for an unknown address. Ours is a copy of index.html.
+      - run: cp dist/apps/store/browser/index.html dist/apps/store/browser/404.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/apps/store/browser
