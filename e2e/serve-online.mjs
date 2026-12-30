@@ -1,4 +1,4 @@
-// Serves the online build like CloudFront: page addresses get index.html, missing files get an error.
+// Serves the online build like GitHub Pages: page addresses open the app, missing files get an error.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
@@ -12,6 +12,6 @@ createServer(async (request, response) => {
     response.writeHead(200, { 'content-type': types[file.split('.').pop()] ?? 'image/webp' });
     response.end(content);
   } catch {
-    response.writeHead(403).end('AccessDenied');
+    response.writeHead(404).end('File not found');
   }
 }).listen(4220);
